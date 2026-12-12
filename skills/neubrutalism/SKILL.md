@@ -1,27 +1,69 @@
 ---
 name: neubrutalism
-description: Build websites and UI in the neubrutalist style (as codified by neubrutalism.com) — thick black borders, hard offset shadows with zero blur, square corners, flat saturated colors, oversized display type over calm body text. Use when the user asks for a neubrutalist / neobrutalist / brutalist-style site, page, landing page, portfolio or component, or invokes /neubrutalism.
+description: Build websites and UI in the neubrutalist style (as codified by neubrutalism.com) — thick black borders, hard offset shadows with zero blur, square corners, flat saturated colors, oversized display type over calm body text. Works for a new site from an empty folder, for a new UI inside an existing project (React, Next.js, Vue, Tailwind, shadcn/ui, server templates), and for redesigning an existing generic or AI-looking UI. Use when the user asks for a neubrutalist / neobrutalist / brutalist-style site, page, landing page, portfolio, app UI, component or redesign, or invokes /neubrutalism.
 ---
 
 # Neubrutalism
 
 Neubrutalism is a **theme layer on a conventional UX skeleton**, not permission to abandon interaction standards. Build normal navigation, predictable information architecture and clear feedback first, then wrap it in the tokens. Explicitness over subtlety, personality over invisibility, memorable structure over perfect polish — intentionally emphatic, never accidentally clumsy.
 
-## Workflow
+## Step 1 — Read the project, pick a mode
 
-1. Work out what the site is for. If the user gave few details, pick a sensible concept and go; don't interrogate.
-2. **For a new full site or page, run "Pick a direction first" (below) before building.** Skip it when the user already named a style or direction, said "just build it" or "skip directions", is asking for a single component, or is editing an existing page.
-3. Default output: one self-contained `index.html` (inline `<style>`, Google Fonts `<link>`, vanilla JS only where needed). Use the user's stack if they name one or the project already has one.
-4. **Read [base.css](base.css) and inline it in full** as the first thing in `<style>`. It holds the tokens and every canonical component (nav, hero, marquee, card, button, badge, section label, pullquote, stats, form controls, toast, footer, responsive shadow scaling, reduced motion, dark theme). Use its classes; add page-specific CSS after it, built only from its tokens. **Don't re-declare `display`, `position` or grid columns for base.css classes** (`.hero-decor`, `.nav-links`, `.grid-*`): page CSS comes later and would override base.css's responsive rules. Put any page-specific layout changes in your own media queries. base.css also styles bare `section` (8rem vertical padding) and `h1`–`h4`: if you use `<section>` for a card or window, reset its padding.
-5. Add the fonts:
+Before writing anything, look at the working directory: `package.json` (framework, Tailwind, UI library such as shadcn/ui, MUI or Chakra), framework config files, where pages, components and global CSS live, and any existing HTML or templates. Then pick exactly one mode and say which in one line ("Redesign mode: Next.js + Tailwind v4 + shadcn/ui").
+
+| Mode | When | What you build |
+|---|---|---|
+| **A. New site** | Empty folder, or nothing UI-related exists and the user names no stack | One self-contained `index.html` (see "Mode A — building a standalone page") |
+| **B. New UI in an existing project** | The project has a stack (a framework, a backend with templates, an existing app) but no UI for this idea yet | The UI inside that stack, following its conventions |
+| **C. Redesign** | The project already has a UI and the user wants it restyled, redesigned, "made neubrutalist", or says it looks generic or AI-made | The same app, with the same content and behaviour, in neubrutalist style |
+
+If it's ambiguous (e.g. a UI exists but the user describes a new product), ask one question: redesign the existing UI, or build a new one next to it?
+
+Then:
+1. Work out what the site is for. If the user gave few details, pick a sensible concept and go; don't interrogate. In mode C the content is already there; don't invent a new concept.
+2. **Run "Pick a direction first" (below)** for mode A, for new pages in mode B, and for every mode C redesign (use the project's real copy in the mockups). Skip it when the user already named a style or direction, said "just build it" or "skip directions", is asking for a single component, or is making a small edit to a page that's already neubrutalist.
+3. Build in the mode's way (below), then run the checklist at the bottom. If a browser tool is available, look at the result at desktop and mobile widths, starting the project's dev server if it has one.
+
+## Mode B — new UI in an existing project
+
+- **Use the project's stack, not a standalone file.** Build pages and components where the project keeps them (e.g. `app/` or `pages/` in Next.js, `src/` in Vite, `templates/` in Flask or Django, `resources/views` in Laravel), using its router, its component patterns, its TypeScript or JS, and its package manager. Don't add a framework or library the project doesn't have.
+- **Scope base.css so it can't touch the existing app.** Existing projects often already define `--bg`, `--text`, `--border`, `--shadow` or `--radius` with other meanings (the Vite React starter does), and base.css's element rules (`*` reset, `body`, `section`, `a`, `h1`–`h4`) would restyle every existing page. Save base.css into the project as `neubrutalism.css` with three edits, and wrap it:
+  ```css
+  /* neubrutalism.css: base.css scoped to .nb */
+  @scope (.nb) {
+    /* base.css here, with `:root {` → `:scope {`, `body {` → `:scope {`,
+       and `[data-theme="dark"] {` → `:scope[data-theme="dark"], [data-theme="dark"] :scope {` */
+  }
+  ```
+  Import it once (from the new UI's root component or the global stylesheet), and put the new UI inside one `<div className="nb">`. Everything inside is neubrutalist; nothing outside changes. Check this: record a few computed styles of existing elements before and after, and they must be identical.
+- **With Tailwind**, expose the tokens to utilities instead of hard-coding values:
+  - v4 (`@import "tailwindcss"` in CSS): add `@theme inline { --color-ink: var(--ink); --color-paper: var(--bg); --color-surface: var(--surface); --color-yellow: var(--yellow); --color-pink: var(--pink); …; --shadow-nb-sm: var(--shadow-sm); --shadow-nb: var(--shadow); --shadow-nb-lg: var(--shadow-lg); }`. Then use `border-3 border-ink shadow-nb bg-yellow`. Fonts go in a **plain** `@theme { --font-display: 'Syne', sans-serif; --font-heading: 'Space Grotesk', sans-serif; --font-sans: 'Inter', sans-serif; --font-mono: 'Space Mono', monospace; }`, because `--font-display: var(--font-display)` in `@theme inline` would reference itself.
+  - Tailwind v4 has its own `container` utility, which beats base.css's `.container` and drops the centring. Redefine it: `@utility container { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: var(--space-md); }`.
+  - v3 (`tailwind.config.js`): the same tokens under `theme.extend` (`colors`, `boxShadow`, `fontFamily`, `borderWidth: {3: '3px'}`), and `corePlugins: { container: false }`.
+- **With a component library** (shadcn/ui, MUI, Chakra, …), restyle the library's components instead of building a second set next to them: set its radius to 0, its border and ring colours to ink, and its shadows to the hard tokens; edit the variants (e.g. shadcn's `button.tsx` cva) to add the lift and press behaviour.
+- **Fonts**: load them the framework's way (`next/font/google` in Next.js; otherwise the `<link>` in the root HTML or layout).
+
+## Mode C — redesign an existing UI
+
+1. **Inventory before touching anything.** List every page and route, shared component, piece of copy, form, interactive behaviour (handlers, state, validation, API calls) and test. This is what must survive.
+2. **Keep content and behaviour; replace the styling.** Same routes, same copy (fix only obvious typos), same props and component APIs, same handlers, same accessibility attributes, and the same `data-testid`s and test selectors, so existing tests still pass. Restructuring the layout is allowed (it's a redesign), but nothing the user could click, read or submit disappears.
+3. **Strip the old look** while restyling: soft or blurred shadows, gradients (including gradient text), glassmorphism and `backdrop-blur`, rounded corners, pastel-on-white low-contrast text, purple-to-blue "AI" gradients, floating blobs, emoji-as-icons, endless identical centred card rows. Search for them across the codebase (`rounded-`, `shadow-`, `bg-gradient`, `from-`, `backdrop-blur`, `blur-`, `opacity-` on text, `box-shadow`, `border-radius`, `linear-gradient`), not just in the files you happened to open.
+4. **Restyle at the source.** Change shared components and global tokens first (button, card, input, layout, theme), then the pages. Don't patch every page with one-off overrides.
+5. **Bring base.css in globally, but layered.** The whole app is being restyled, so don't scope it. Replace the old global token and element styles (delete the old conflicting `:root` variables), and save base.css as `neubrutalism.css` split into two layers: everything before the `/* ---------- BASE ---------- */` marker (the tokens) inside `@layer base { … }`, and the rest inside `@layer components { … }`. With Tailwind, `@import "./neubrutalism.css";` goes right after `@import "tailwindcss";`, plus the `@theme` and `container` additions from mode B. Unlayered, base.css would beat every Tailwind utility; layered, utilities such as `py-24` still win. base.css's bare `section` padding (8rem) still applies to sections without a padding utility, so check the spacing.
+6. **Copy rules.** Keep the words; drop decorative emoji (✨ 🚀 🎉 used as icons or sparkle) from the copy and data, or swap them for typographic glyphs (→ ✓ ✕) or numbered labels (`01`). Keep each component's props even when what you pass to them changes.
+7. **Long headlines.** `.hero-title` is sized for about three short words. For real, longer headlines add `.hero-title-long`, and check that the longest word fits at 375px. Never let a word break mid-word.
+8. **Verify**: run the project's build, type-check, lint and tests. Then grep again for leftover old-look classes and open each page to check that every route renders.
+
+## Mode A — building a standalone page
+
+1. Default output: one self-contained `index.html` (inline `<style>`, Google Fonts `<link>`, vanilla JS only where needed). Use another stack only if the user names one.
+2. **Read [base.css](base.css) and inline it in full** as the first thing in `<style>`. It holds the tokens and every canonical component (nav, hero, marquee, card, button, badge, section label, pullquote, stats, form controls, toast, footer, responsive shadow scaling, reduced motion, dark theme). Use its classes; add page-specific CSS after it, built only from its tokens. **Don't re-declare `display`, `position` or grid columns for base.css classes** (`.hero-decor`, `.nav-links`, `.grid-*`): page CSS comes later and would override base.css's responsive rules. Put any page-specific layout changes in your own media queries. base.css also styles bare `section` (8rem vertical padding) and `h1`–`h4`: if you use `<section>` for a card or window, reset its padding.
+3. Add the fonts:
    ```html
    <link rel="preconnect" href="https://fonts.googleapis.com">
    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
    ```
-6. Run the checklist at the bottom. If a browser tool is available, open the page and look at it at desktop and mobile widths.
-
-For React/Tailwind: port base.css's tokens to CSS variables or the Tailwind theme; utilities look like `border-[3px] border-black rounded-none shadow-[5px_5px_0_0_#000]`.
 
 ## Pick a direction first
 
@@ -57,7 +99,7 @@ The directions must differ in **layout structure, type scale, border and shadow 
 **Colour** — categorical, not ambient. Off-white `#FFFDF5` page + black structure + **1–3 loud accents** (yellow `#FFD23F`, pink `#FF6B6B`, blue `#74B9FF`, green `#88D498`, orange `#FFA552`, purple `#B8A9FA`, cyan `#7FDBDA`). Use the `-light` tints for whole section backgrounds and pullquotes, the loud accents for the hero band, badges, buttons and highlighted cards. Flat fills only: **no gradients, glass, blur or translucency**. The one allowed exception is the faint dot-grid texture (`.pattern-dots`, 3% opacity).
 
 **Type** — loud by scale and weight, never by ornate letterforms.
-- Display (Syne 800, line-height 0.9–1, tracking −0.03 to −0.04em): hero title, big stat numbers, wordmark, marquee. Hero titles are huge (`clamp(3.5rem, 10vw, 9rem)`), often uppercase, often broken onto stacked lines (`NEU<br>BRUTAL<br>ISM`).
+- Display (Syne 800, line-height 0.9–1, tracking −0.03 to −0.04em): hero title, big stat numbers, wordmark, marquee. Hero titles are huge (`clamp(3.5rem, 10vw, 9rem)`), often uppercase, often broken onto stacked lines (`NEU<br>BRUTAL<br>ISM`). Headlines longer than about three short words get `.hero-title-long` too; the longest word must fit at 375px, never broken mid-word.
 - Headings (Space Grotesk 700, line-height 1.15, −0.02em).
 - Body (Inter 400, 1.125rem, line-height 1.7, max ~70ch) is **boring on purpose**; the contrast between loud display and calm body is the trick.
 - Mono (Space Mono): section labels like `01 — FEATURES`, badges, stat labels, meta, code. Uppercase with wide tracking.

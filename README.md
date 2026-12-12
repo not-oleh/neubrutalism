@@ -27,6 +27,12 @@ Then start a new session.
 
 Or just ask for "a neubrutalist portfolio site". The skill triggers on its own.
 
+It reads your project first and works in one of three modes:
+
+- **New site**: empty folder → a self-contained `index.html`.
+- **New UI in an existing project**: builds inside your stack (React, Next.js, Vue, Tailwind, shadcn/ui, server templates), scoped with `@scope (.nb)` so your existing pages don't change.
+- **Redesign**: restyles an existing generic or AI-looking UI in place. It keeps your content, routes, behaviour and tests, and strips the gradients, blur and rounded corners.
+
 For a new page, Claude first builds **three small mockups in different directions** (for example Poster, Bento, Retro OS), shows them side by side and asks which one you want. Only then does it build the full site. Skip this step by naming a direction or saying "just build it".
 
 ## What's inside
