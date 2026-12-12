@@ -207,9 +207,9 @@ section { padding: var(--space-4xl) 0; position: relative; }
 }
 .nb-input:focus, .nb-textarea:focus, .nb-select:focus { outline: 3px solid var(--blue); outline-offset: 2px; box-shadow: var(--shadow); transform: translate(-1px, -1px); }
 .nb-input::placeholder, .nb-textarea::placeholder { color: #767676; } /* 4.5:1 on white */
-/* error: thick red-pink border plus a text message (never colour alone): <p class="nb-error" id="e1">…</p> + aria-describedby */
+/* error: red border plus a black-on-pink message pill (never colour alone): <p class="nb-error" id="e1">…</p> + aria-describedby */
 .nb-input[aria-invalid="true"], .nb-textarea[aria-invalid="true"], .nb-select[aria-invalid="true"] { border-color: var(--red); box-shadow: 3px 3px 0 0 var(--red); }
-.nb-error { margin-top: .4rem; font: 700 .8rem var(--font-heading); color: var(--red); }
+.nb-error { display: inline-block; margin-top: .5rem; padding: .15rem .5rem; font: 700 .8rem var(--font-heading); color: var(--black); background: var(--pink); border: var(--border-thin); }
 .nb-input:disabled, .nb-textarea:disabled, .nb-select:disabled { opacity: .5; cursor: not-allowed; background: var(--surface-2); box-shadow: none; }
 .nb-textarea { resize: vertical; min-height: 80px; }
 .nb-select {
