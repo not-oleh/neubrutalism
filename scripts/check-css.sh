@@ -1,10 +1,12 @@
 #!/bin/sh
-# Fails if any copy of base.css has drifted: base.scoped.css, or an example page that inlines base.css.
+# Fails if any copy of base.css has drifted: base.scoped.css, base.layered.css, or an example page that inlines base.css.
 cd "$(dirname "$0")/.."
 status=0
 tmp=$(mktemp)
 scripts/build-scoped.sh "$tmp"
 cmp -s "$tmp" skills/neubrutalism/base.scoped.css || { echo "stale: skills/neubrutalism/base.scoped.css (run scripts/build-scoped.sh)"; status=1; }
+scripts/build-layered.sh "$tmp"
+cmp -s "$tmp" skills/neubrutalism/base.layered.css || { echo "stale: skills/neubrutalism/base.layered.css (run scripts/build-layered.sh)"; status=1; }
 rm -f "$tmp"
 python3 - <<'PY' || status=1
 import glob, sys
