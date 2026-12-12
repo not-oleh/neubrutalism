@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Stampede — Direction A: Poster</title>
+  <title>KILN — Direction A: Swiss-Brutal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -346,58 +346,114 @@ section { padding: var(--space-4xl) 0; position: relative; }
   .card { box-shadow: none; break-inside: avoid; }
 }
 
-/* Direction A — Poster: heavier strokes, giant type, flat colour blocks */
-:root { --border: 4px solid var(--ink); --border-thick: 6px solid var(--ink); --shadow: 8px 8px 0 0 var(--ink); --shadow-lg: 12px 12px 0 0 var(--ink); }
-.poster-top { display: flex; justify-content: space-between; align-items: center; padding: var(--space-md) 0; border-bottom: var(--border-thick); }
-.poster-top .nav-logo { font-size: 1.25rem; }
-.poster-hero { padding: var(--space-2xl) 0 var(--space-3xl); }
-.poster-title { font: 800 clamp(4rem, 13vw, 12rem)/.85 var(--font-display); letter-spacing: -.05em; text-transform: uppercase; }
-.poster-title em { font-style: normal; background: var(--pink); padding: 0 .1em; border: var(--border); box-shadow: var(--shadow); display: inline-block; }
-.poster-row { display: grid; grid-template-columns: 1fr auto; gap: var(--space-xl); align-items: end; margin-top: var(--space-xl); }
-.poster-row p { font: 500 clamp(1.25rem, 2.2vw, 1.6rem)/1.4 var(--font-heading); max-width: 30ch; }
-.btn-huge { font: 800 clamp(1.25rem, 2.5vw, 2rem) var(--font-display); padding: 1.25rem 2.5rem; text-transform: uppercase; }
-.bands { border-top: var(--border-thick); }
-.band-wrap { padding: var(--space-xl) 0; border-bottom: var(--border-thick); color: var(--black); }
-.band { display: grid; grid-template-columns: minmax(6rem, 14rem) 1fr; gap: var(--space-lg); align-items: center; }
-.band-num { font: 800 clamp(4rem, 9vw, 8rem)/.8 var(--font-display); letter-spacing: -.05em; }
-.band h2 { font-size: clamp(1.75rem, 4vw, 3rem); text-transform: uppercase; }
-.band p { max-width: 55ch; margin-top: .5rem; }
-.band-yellow { background: var(--yellow); } .band-pink { background: var(--pink); } .band-blue { background: var(--blue); }
-@media (max-width: 768px) {
-  .poster-row { grid-template-columns: 1fr; }
-  .band { grid-template-columns: 1fr; }
+
+/* Direction A: Swiss-Brutal — strict grid, monochrome + 1 orange accent, thick rules, minimal shadows */
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --border: 4px solid var(--ink);
+  --shadow: 0 0 0 0 var(--ink);
+}
+.swiss-nav {
+  display: grid; grid-template-columns: 220px 1fr auto;
+  border-bottom: var(--border-thick); background: var(--surface);
+}
+.swiss-nav > * { padding: 1rem 1.5rem; display: flex; align-items: center; }
+.swiss-nav-brand {
+  font: 800 1.4rem var(--font-display); letter-spacing: -.03em;
+  border-right: var(--border-thick); text-decoration: none;
+}
+.swiss-nav-meta { font: 700 .8rem var(--font-mono); text-transform: uppercase; letter-spacing: .12em; gap: 2rem; }
+.swiss-nav-cta { border-left: var(--border-thick); background: var(--orange); font: 700 .85rem var(--font-mono); text-transform: uppercase; text-decoration: none; }
+.swiss-nav-cta:hover { background: var(--black); color: var(--white); }
+
+.swiss-hero {
+  display: grid; grid-template-columns: 220px 1fr;
+  border-bottom: var(--border-thick);
+}
+.swiss-index {
+  background: var(--orange); border-right: var(--border-thick);
+  padding: 2rem 1.5rem; display: flex; flex-direction: column; justify-content: space-between;
+}
+.swiss-num { font: 800 5.5rem/.85 var(--font-display); letter-spacing: -.05em; }
+.swiss-tag { font: 700 .8rem/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: .1em; }
+.swiss-main { padding: 2.5rem 2.5rem 2.25rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.75rem; }
+.swiss-title { font: 800 clamp(3rem, 7.5vw, 6.2rem)/.88 var(--font-display); letter-spacing: -.04em; text-transform: uppercase; }
+.swiss-bottom {
+  display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: end;
+  padding-top: 1.5rem; border-top: 3px solid var(--ink);
+}
+.swiss-sub { font: 500 1.2rem/1.45 var(--font-heading); max-width: 52ch; }
+.swiss-actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+.swiss-actions .btn { box-shadow: 4px 4px 0 0 var(--ink); }
+
+.swiss-specs {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-bottom: var(--border-thick);
+}
+.swiss-cell { padding: 1.75rem 1.5rem; border-right: var(--border-thick); }
+.swiss-cell:last-child { border-right: none; }
+.swiss-cell-num { font: 700 .8rem var(--font-mono); letter-spacing: .12em; margin-bottom: .6rem; }
+.swiss-cell h2 { font-size: 1.35rem; margin-bottom: .4rem; }
+.swiss-cell p { font-size: .95rem; line-height: 1.55; }
+.swiss-cmd {
+  margin-top: 1rem; padding: .6rem .85rem; background: var(--black); color: var(--orange);
+  font: 700 .85rem var(--font-mono);
+}
+
+@media (max-width: 820px) {
+  .swiss-nav, .swiss-hero, .swiss-bottom, .swiss-specs { grid-template-columns: 1fr; }
+  .swiss-nav-brand, .swiss-index, .swiss-cell { border-right: none; border-bottom: var(--border-thick); }
+  .swiss-nav-cta { border-left: none; border-top: var(--border-thick); }
 }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="container poster-top">
-    <a class="nav-logo" href="#">STAMPEDE.</a>
-    <span class="badge badge-pink">Early access</span>
+  <header class="swiss-nav">
+    <a class="swiss-nav-brand" href="#">KILN // CLI</a>
+    <div class="swiss-nav-meta">
+      <span>SQLITE + HTTP</span>
+      <span>6.2 MB BINARY</span>
+      <span>v2.4.0</span>
+    </div>
+    <a class="swiss-nav-cta" href="#install">brew install →</a>
   </header>
+
   <main id="main">
-    <section class="poster-hero" aria-labelledby="t">
-      <div class="container">
-        <h1 id="t" class="poster-title">Ship<br><em>every</em><br>day.</h1>
-        <div class="poster-row">
-          <p>The habit tracker that stomps out procrastination one tiny daily win at a time.</p>
-          <a class="btn btn-primary btn-huge" href="#">Start your streak →</a>
+    <div class="swiss-hero">
+      <aside class="swiss-index">
+        <div class="swiss-num">01</div>
+        <div class="swiss-tag">LOCAL-FIRST<br>DEBUGGER<br>NO TELEMETRY</div>
+      </aside>
+      <div class="swiss-main">
+        <h1 class="swiss-title">ZERO CLOUD.<br>ZERO LAG.</h1>
+        <div class="swiss-bottom">
+          <p class="swiss-sub">Local-first SQLite &amp; HTTP debugger in one 6 MB binary. Sub-millisecond queries, instant replay, no login wall.</p>
+          <div class="swiss-actions">
+            <a class="btn btn-primary" href="#install">Install CLI</a>
+            <a class="btn btn-orange" href="#specs">Benchmarks</a>
+          </div>
         </div>
       </div>
-    </section>
-    <div class="bands" aria-label="Features">
-      <div class="band-wrap band-yellow"><div class="container band">
-        <span class="band-num" aria-hidden="true">01</span>
-        <div><h2>One-tap logging</h2><p>Check off a habit from the menu bar, your phone or a keyboard shortcut. Under two seconds, every time.</p></div>
-      </div></div>
-      <div class="band-wrap band-pink"><div class="container band">
-        <span class="band-num" aria-hidden="true">02</span>
-        <div><h2>Guilt-free streaks</h2><p>Plan rest days up front. One sick day doesn't wipe a month of work.</p></div>
-      </div></div>
-      <div class="band-wrap band-blue"><div class="container band">
-        <span class="band-num" aria-hidden="true">03</span>
-        <div><h2>Build-in-public cards</h2><p>Export your week as a shareable card. Accountability, outsourced.</p></div>
-      </div></div>
+    </div>
+
+    <div class="swiss-specs" id="specs">
+      <article class="swiss-cell">
+        <div class="swiss-cell-num">01 — QUERY TRACE</div>
+        <h2>1.4 ms p99 inspection</h2>
+        <p>Live EXPLAIN plans and slow-query highlights directly against your local WAL file.</p>
+      </article>
+      <article class="swiss-cell">
+        <div class="swiss-cell-num">02 — HTTP REPLAY</div>
+        <h2>One-key request diff</h2>
+        <p>Capture localhost webhooks and replay any payload against your dev server in one stroke.</p>
+      </article>
+      <article class="swiss-cell" id="install">
+        <div class="swiss-cell-num">03 — ZERO CONFIG</div>
+        <h2>Drop-in single binary</h2>
+        <div class="swiss-cmd">$ brew install kiln-cli &amp;&amp; kiln dev</div>
+      </article>
     </div>
   </main>
 </body>

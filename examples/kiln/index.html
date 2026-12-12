@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Stampede — Direction B: Bento</title>
+  <title>KILN — local-first SQLite &amp; HTTP debugger</title>
+  <meta name="description" content="Zero cloud, zero lag. Local-first SQLite and HTTP debugger in one 6.2 MB binary.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -346,72 +347,311 @@ section { padding: var(--space-4xl) 0; position: relative; }
   .card { box-shadow: none; break-inside: avoid; }
 }
 
-/* Direction B — Bento: lighter strokes, dense card grid, green + purple */
-:root { --border: 2px solid var(--ink); --shadow: 4px 4px 0 0 var(--ink); --shadow-lg: 6px 6px 0 0 var(--ink); --bg: var(--green-light); }
-.nav-links a:hover { background: var(--green); }
-.bento-wrap { padding: var(--space-lg) 0 var(--space-2xl); }
-.bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(150px, auto); grid-auto-flow: dense; gap: var(--space-sm); }
-.bento > * { background: var(--surface); border: var(--border); box-shadow: var(--shadow); padding: var(--space-md); }
-.b-hero { grid-column: span 3; grid-row: span 2; display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-md); }
-.b-hero h1 { font: 800 clamp(2.5rem, 6vw, 5rem)/.95 var(--font-display); letter-spacing: -.04em; }
-.b-hero p { max-width: 46ch; }
-.b-cta { display: flex; gap: var(--space-sm); flex-wrap: wrap; }
-.b-green { background: var(--green); color: var(--black); }
-.b-purple { background: var(--purple); color: var(--black); }
-.b-yellow { background: var(--yellow); color: var(--black); }
-.b-wide { grid-column: span 2; }
-.b-tall { grid-row: span 2; }
-.mini-label { font: .75rem var(--font-mono); text-transform: uppercase; letter-spacing: .1em; display: block; margin-bottom: .5rem; }
-.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: .5rem; }
-.week span { aspect-ratio: 1; border: var(--border-thin); background: var(--surface); }
-.week span.on { background: var(--black); }
-.bars { display: flex; align-items: end; gap: 6px; height: 90px; margin-top: .75rem; }
-.bars span { flex: 1; background: var(--black); }
-.tags { display: flex; flex-wrap: wrap; gap: .5rem; }
-.section-title { font-size: clamp(1.5rem, 3vw, 2.25rem); margin: var(--space-xl) 0 var(--space-md); }
-.feat h3 { font-size: 1.25rem; margin-bottom: .25rem; }
-.feat p { font-size: 1rem; }
-@media (max-width: 900px) {
-  .bento { grid-template-columns: repeat(2, 1fr); }
-  .b-hero { grid-column: span 2; }
-}
-@media (max-width: 480px) {
-  .bento { grid-template-columns: 1fr; }
-  .b-hero, .b-wide { grid-column: span 1; }
-  .b-tall { grid-row: span 1; }
+
+/* Page-specific KILN styles (tokens only) */
+.theme-btn { margin-left: var(--space-sm); }
+.band-light-blue { background: var(--blue-light); border-top: var(--border-thick); border-bottom: var(--border-thick); }
+.band-light-yellow { background: var(--yellow-light); border-top: var(--border-thick); border-bottom: var(--border-thick); }
+.band-cta { background: var(--green); color: var(--black); border-top: var(--border-thick); text-align: center; }
+.band-cta .container { max-width: 780px; }
+.bench-row { margin-bottom: var(--space-md); }
+.bench-head { display: flex; justify-content: space-between; font: 700 .9rem var(--font-mono); margin-bottom: .4rem; }
+.install-box { position: relative; max-width: 720px; margin-top: var(--space-lg); }
+.install-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md); align-items: center; }
+.toast-slot { position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 2000; }
+.toast-slot[hidden] { display: none; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--space-xl); }
+@media (max-width: 768px) {
+  .footer-grid { grid-template-columns: 1fr; }
 }
   </style>
+  <script>
+    (function() {
+      var saved = localStorage.getItem('kiln-theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <nav class="nav" aria-label="Main">
+
+  <nav class="nav">
     <div class="container">
-      <a class="nav-logo" href="#">stampede<span aria-hidden="true">▪</span></a>
-      <ul class="nav-links"><li><a href="#">Features</a></li><li><a href="#">Pricing</a></li></ul>
+      <a class="nav-logo" href="#">KILN</a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#benchmarks">Benchmarks</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <button type="button" class="btn btn-small theme-btn" id="theme-toggle" aria-label="Toggle dark mode">Dark</button>
     </div>
   </nav>
-  <main id="main" class="container bento-wrap">
-    <div class="bento">
-      <div class="b-hero">
-        <span class="badge badge-purple" style="align-self:flex-start">Habit tracker · indie makers</span>
-        <h1>Ship every day.</h1>
-        <p>The habit tracker that stomps out procrastination one tiny daily win at a time.</p>
-        <div class="b-cta"><a class="btn btn-primary" href="#">Start your streak</a><a class="btn" href="#">See how it works</a></div>
+
+  <main id="main">
+    <section class="hero">
+      <div class="pattern-dots" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-content">
+          <span class="badge badge-pink on-accent">SINGLE BINARY · v2.4.0</span>
+          <h1 class="hero-title" style="margin-top:var(--space-sm)">ZERO<br>CLOUD.<br>ZERO LAG.</h1>
+          <p class="hero-subtitle">Local-first SQLite &amp; HTTP debugger in one 6.2 MB binary. Sub-millisecond query plans, instant webhook replay, no login wall.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#install">brew install kiln-cli</a>
+            <a class="btn btn-yellow" href="#benchmarks">See Benchmarks</a>
+          </div>
+        </div>
+        <div class="hero-decor" aria-hidden="true">
+          <div class="hero-card">0.3 ms<br><span style="font-family:var(--font-mono);font-size:.75rem">EXPLAIN QUERY PLAN</span></div>
+          <div class="hero-card on-accent">6.2 MB<br><span style="font-family:var(--font-mono);font-size:.75rem">STATIC BINARY · 0 DEPS</span></div>
+          <div class="hero-card on-accent">0 BYTES<br><span style="font-family:var(--font-mono);font-size:.75rem">CLOUD TELEMETRY</span></div>
+        </div>
       </div>
-      <div class="b-green"><span class="mini-label">Current streak</span><div class="stat-number">41 days</div></div>
-      <div class="b-purple"><span class="mini-label">This week</span>
-        <div class="week" role="img" aria-label="5 of 7 days logged"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></div></div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-content">
+          <span>SQLITE WAL INSPECTOR</span><span class="marquee-dot"></span>
+          <span>HTTP WEBHOOK REPLAY</span><span class="marquee-dot"></span>
+          <span>1.4 MS P99</span><span class="marquee-dot"></span>
+          <span>6.2 MB BINARY</span><span class="marquee-dot"></span>
+          <span>ZERO TELEMETRY</span><span class="marquee-dot"></span>
+          <span>MACOS · LINUX · WINDOWS</span><span class="marquee-dot"></span>
+        </div>
+        <div class="marquee-content">
+          <span>SQLITE WAL INSPECTOR</span><span class="marquee-dot"></span>
+          <span>HTTP WEBHOOK REPLAY</span><span class="marquee-dot"></span>
+          <span>1.4 MS P99</span><span class="marquee-dot"></span>
+          <span>6.2 MB BINARY</span><span class="marquee-dot"></span>
+          <span>ZERO TELEMETRY</span><span class="marquee-dot"></span>
+          <span>MACOS · LINUX · WINDOWS</span><span class="marquee-dot"></span>
+        </div>
+      </div>
     </div>
-    <h2 class="section-title">Small habits. Loud results.</h2>
-    <div class="bento">
-      <div class="b-wide feat"><span class="mini-label">01 · Logging</span><h3>One-tap logging</h3><p>Menu bar, phone or keyboard shortcut. Under two seconds, every time.</p></div>
-      <div><span class="mini-label">Waitlist</span><div class="stat-number">12k</div></div>
-      <div class="b-yellow b-tall"><span class="mini-label">Words written / day</span>
-        <div class="bars" role="img" aria-label="Bar chart of daily words, trending up"><span style="height:30%"></span><span style="height:45%"></span><span style="height:40%"></span><span style="height:65%"></span><span style="height:70%"></span><span style="height:90%"></span></div></div>
-      <div class="feat"><span class="mini-label">02 · Streaks</span><h3>Guilt-free</h3><p>Planned rest days keep the streak alive.</p></div>
-      <div class="b-wide feat"><span class="mini-label">03 · Sharing</span><h3>Build-in-public cards</h3><p>Export your week as a card for X, Bluesky or your newsletter.</p>
-        <div class="tags" style="margin-top:.75rem"><span class="badge">#buildinpublic</span><span class="badge badge-green">shipped v0.4</span></div></div>
-    </div>
+
+    <section id="features">
+      <div class="container">
+        <span class="section-label">01 — FEATURES</span>
+        <h2>Built for localhost, not enterprise sales calls.</h2>
+        <p class="section-intro" style="margin:var(--space-sm) 0 var(--space-xl)">Point <code>kiln dev</code> at your SQLite file and dev server port. Everything runs on <code>127.0.0.1</code> — no Docker Compose, no Electron window eating 2 GB of RAM.</p>
+
+        <div class="grid grid-3">
+          <article class="card card-flat">
+            <span class="badge badge-yellow on-accent">SQLITE</span>
+            <h3 class="card-header" style="margin-top:var(--space-sm)">Live WAL query plans</h3>
+            <p>Tail every query hitting your local database in real time. Full-table scans light up automatically with exact <code>EXPLAIN QUERY PLAN</code> diffs.</p>
+          </article>
+          <article class="card card-flat">
+            <span class="badge badge-blue on-accent">HTTP</span>
+            <h3 class="card-header" style="margin-top:var(--space-sm)">One-key webhook replay</h3>
+            <p>Inspect JSON payloads, headers, and status codes from local API calls. Edit any field and replay against your handler in a single keystroke.</p>
+          </article>
+          <article class="card card-flat">
+            <span class="badge badge-green on-accent">SCHEMA</span>
+            <h3 class="card-header" style="margin-top:var(--space-sm)">Migration snapshots</h3>
+            <p>Diff table schemas between git branches and roll back broken local migrations without nuking your seed data.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="benchmarks" class="band-light-blue">
+      <div class="container">
+        <span class="section-label">02 — BENCHMARKS</span>
+        <h2>Native speed. Tiny footprint.</h2>
+        <p class="section-intro" style="margin:var(--space-sm) 0 var(--space-xl)">Measured on an M3 MacBook Pro inspecting a 1.2M-row SQLite database with 250 concurrent queries/sec.</p>
+
+        <div class="grid grid-2" style="margin-bottom:var(--space-2xl)">
+          <div class="card card-flat">
+            <div class="bench-row">
+              <div class="bench-head"><span>KILN (native binary)</span><span>14 MB RAM</span></div>
+              <progress class="nb-progress" value="4" max="100" aria-label="KILN uses 14 MB RAM"></progress>
+            </div>
+            <div class="bench-row">
+              <div class="bench-head"><span>Electron DB GUI</span><span>420 MB RAM</span></div>
+              <progress class="nb-progress" value="96" max="100" aria-label="Electron DB GUI uses 420 MB RAM"></progress>
+            </div>
+            <p style="font-size:.9rem">Cold start in <strong>18 ms</strong>. Leaves your laptop fans off.</p>
+          </div>
+
+          <div class="card card-flat">
+            <div class="grid grid-2">
+              <div>
+                <div class="stat-number">1.4 ms</div>
+                <div class="stat-label">P99 query trace</div>
+              </div>
+              <div>
+                <div class="stat-number">6.2 MB</div>
+                <div class="stat-label">Static binary</div>
+              </div>
+              <div>
+                <div class="stat-number">0</div>
+                <div class="stat-label">Cloud accounts</div>
+              </div>
+              <div>
+                <div class="stat-number">MIT</div>
+                <div class="stat-label">Open license</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nb-table-wrap">
+          <table class="nb-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>KILN CLI</th>
+                <th>Electron DB GUIs</th>
+                <th>Cloud Dashboards</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Cold startup</th>
+                <td><strong>18 ms</strong></td>
+                <td>2.8 s</td>
+                <td>Browser + login</td>
+              </tr>
+              <tr>
+                <th>Works offline</th>
+                <td><strong>Always</strong></td>
+                <td>Mostly</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <th>SQLite + HTTP in one view</th>
+                <td><strong>Yes</strong></td>
+                <td>DB only</td>
+                <td>Requires SDK</td>
+              </tr>
+              <tr>
+                <th>Telemetry</th>
+                <td><strong>0 bytes</strong></td>
+                <td>Opt-out</td>
+                <td>Always on</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="container">
+        <span class="section-label">03 — QUICKSTART</span>
+        <h2>Up in ten seconds.</h2>
+        <p class="section-intro" style="margin-top:var(--space-sm)">Install the single binary via Homebrew, Cargo, or curl. Point it at any SQLite database and optional local proxy port.</p>
+
+        <div class="install-box">
+          <pre id="install-cmd"><code># Install via Homebrew
+brew install kiln-cli
+
+# Attach to your local DB and dev server
+kiln dev ./data/app.sqlite --proxy http://localhost:3000</code></pre>
+          <div class="install-actions">
+            <button type="button" class="btn btn-primary" id="copy-btn">Copy install command</button>
+            <span class="badge badge-purple on-accent">MACOS · LINUX · WSL</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="band-light-yellow">
+      <div class="container" style="max-width:860px">
+        <span class="section-label">04 — FAQ</span>
+        <h2 style="margin-bottom:var(--space-lg)">Questions engineers actually ask.</h2>
+
+        <details class="nb-accordion" open>
+          <summary>Does KILN lock my SQLite database while inspecting?</summary>
+          <div><p>No. KILN opens your database in read-only WAL mode (<code>mode=ro&amp;_busy_timeout=0</code>) so your application writes never block.</p></div>
+        </details>
+        <details class="nb-accordion">
+          <summary>Does it work with Postgres or MySQL?</summary>
+          <div><p>SQLite is first-class today; the HTTP proxy and webhook replayer work with any backend language or database.</p></div>
+        </details>
+        <details class="nb-accordion">
+          <summary>Why a local web UI instead of an Electron app?</summary>
+          <div><p>The UI is a 48 KB embedded asset served from the binary on <code>127.0.0.1:4100</code>. You get instant startup and your own browser's DevTools without shipping Chromium.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="band-cta on-accent">
+      <div class="container">
+        <h2 class="display" style="font-size:clamp(2.25rem,5vw,4rem);margin-bottom:var(--space-md)">STOP DEBUGGING THROUGH 400 MB GUIS.</h2>
+        <p style="margin-bottom:var(--space-lg);font-weight:500">One binary. Zero accounts. MIT licensed forever.</p>
+        <a class="btn btn-primary" href="#install">Get KILN v2.4.0 →</a>
+      </div>
+    </section>
   </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="display" style="font-size:2rem;color:var(--yellow);margin-bottom:var(--space-sm)">KILN</div>
+          <p style="max-width:38ch;font-size:.95rem">Local-first SQLite &amp; HTTP debugger. Example project built with the neubrutalism Claude Code skill.</p>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#benchmarks">Benchmarks</a></li>
+            <li><a href="#install">Install</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Directions</h4>
+          <ul>
+            <li><a href="directions/index.html">Compare A / B / C</a></li>
+            <li><a href="directions/a.html">A — Swiss-Brutal</a></li>
+            <li><a href="directions/b.html">B — Bento</a></li>
+            <li><a href="directions/c.html">C — Retro OS</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>KILN CLI · EXAMPLE PROJECT</span>
+        <span>MIT LICENSE</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-slot" id="toast-slot" role="status" aria-live="polite" hidden>
+    <div class="nb-toast nb-toast-success">Copied install command to clipboard.</div>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const toggle = document.getElementById('theme-toggle');
+    function syncToggle() {
+      const dark = root.getAttribute('data-theme') === 'dark';
+      toggle.textContent = dark ? 'Light' : 'Dark';
+      toggle.setAttribute('aria-pressed', String(dark));
+    }
+    syncToggle();
+    toggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      if (next === 'dark') root.setAttribute('data-theme', 'dark');
+      else root.removeAttribute('data-theme');
+      localStorage.setItem('kiln-theme', next);
+      syncToggle();
+    });
+
+    const copyBtn = document.getElementById('copy-btn');
+    const toast = document.getElementById('toast-slot');
+    let timer;
+    copyBtn.addEventListener('click', () => {
+      const cmd = 'brew install kiln-cli && kiln dev ./data/app.sqlite --proxy http://localhost:3000';
+      if (navigator.clipboard) navigator.clipboard.writeText(cmd).catch(() => {});
+      toast.hidden = false;
+      clearTimeout(timer);
+      timer = setTimeout(() => { toast.hidden = true; }, 2600);
+    });
+  </script>
 </body>
 </html>

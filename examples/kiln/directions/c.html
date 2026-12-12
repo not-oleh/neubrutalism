@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Stampede — Direction C: Retro OS</title>
+  <title>KILN — Direction C: Retro OS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -346,84 +346,109 @@ section { padding: var(--space-4xl) 0; position: relative; }
   .card { box-shadow: none; break-inside: avoid; }
 }
 
-/* Direction C — Retro OS: the page is a desktop of windows */
-:root { --bg: var(--blue); --shadow: 6px 6px 0 0 var(--ink); --font-heading: 'Space Mono', monospace; }
-body { color: var(--black); }
-.menubar { display: flex; gap: var(--space-md); align-items: center; padding: .4rem var(--space-md); background: var(--surface); border-bottom: var(--border); font: 700 .85rem var(--font-mono); }
-.menubar a { text-decoration: none; padding: .1rem .4rem; }
-.menubar .clock { margin-left: auto; font-weight: 400; }
-.desktop { position: relative; min-height: 100vh; padding: var(--space-lg) var(--space-md) var(--space-2xl); display: grid; grid-template-columns: 96px 1fr; gap: var(--space-lg); }
-.icons { display: flex; flex-direction: column; gap: var(--space-md); list-style: none; }
-.icons a { display: flex; flex-direction: column; align-items: center; gap: .3rem; text-decoration: none; font: .75rem var(--font-mono); text-align: center; }
-.icons .ico { width: 48px; height: 48px; border: var(--border); box-shadow: var(--shadow-sm); display: grid; place-items: center; font: 800 1.3rem var(--font-display); background: var(--surface); }
-.windows { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--space-lg); align-items: start; }
-.window { padding: 0; background: var(--surface); border: var(--border); box-shadow: var(--shadow); }
-.titlebar { display: flex; align-items: center; gap: .5rem; padding: .35rem .6rem; background: var(--black); color: var(--white); font: 700 .8rem var(--font-mono); }
-.titlebar .ctl { width: 14px; height: 14px; border: 2px solid var(--white); }
-.titlebar .ctl.close { background: var(--pink); } .titlebar .ctl.min { background: var(--yellow); }
-.titlebar span:last-child { margin-left: auto; }
-.window-body { padding: var(--space-lg); }
-.w-hero h1 { font: 800 clamp(2.75rem, 6.5vw, 5.5rem)/.9 var(--font-display); letter-spacing: -.04em; text-transform: uppercase; margin-bottom: var(--space-md); }
-.w-hero .cursor { display: inline-block; width: .5em; height: .8em; background: var(--black); vertical-align: baseline; animation: blink 1s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
-.dialog-actions { display: flex; gap: var(--space-sm); flex-wrap: wrap; margin-top: var(--space-lg); }
-.w-yellow .window-body { background: var(--yellow); }
-.w-file { margin-top: var(--space-lg); transform: rotate(1.5deg); }
-.file-list { list-style: none; font: .95rem var(--font-mono); }
-.file-list li { padding: .6rem 0; border-bottom: var(--border-thin); }
-.file-list li:last-child { border-bottom: 0; }
-.file-list strong { display: block; }
-.progress { height: 24px; border: var(--border); background: var(--surface); margin-top: .5rem; }
-.progress span { display: block; height: 100%; width: 71%; background: var(--black); }
-@media (max-width: 900px) {
-  .windows { grid-template-columns: 1fr; }
-  .desktop { grid-template-columns: 1fr; }
-  .icons { flex-direction: row; flex-wrap: wrap; }
-  .w-file { transform: none; }
-  .menubar .clock { display: none; }
+
+/* Direction C: Retro OS — window chrome, title bars, menu bar, desktop icons */
+body { background: var(--blue); min-height: 100vh; }
+.os-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--surface); border-bottom: var(--border-thick);
+  padding: .45rem 1.25rem; font: 700 .85rem var(--font-mono);
 }
-@media (prefers-reduced-motion: reduce) { .w-hero .cursor { animation: none; } }
+.os-menu { display: flex; gap: 1.5rem; list-style: none; }
+.os-desktop {
+  max-width: 1220px; margin: 0 auto; padding: 1.75rem 1.5rem 2.5rem;
+  display: grid; grid-template-columns: 88px 1.25fr 1fr; gap: 1.5rem; align-items: start;
+}
+.os-icons { display: flex; flex-direction: column; gap: 1.25rem; }
+.os-icon { display: flex; flex-direction: column; align-items: center; gap: .35rem; font: 700 .72rem var(--font-mono); text-align: center; }
+.os-icon-box {
+  width: 52px; height: 52px; background: var(--surface); border: var(--border);
+  box-shadow: var(--shadow-sm); display: grid; place-items: center; font: 700 1.1rem var(--font-mono);
+}
+.os-win {
+  background: var(--surface); border: var(--border-thick); box-shadow: var(--shadow-lg);
+}
+.os-win-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .45rem .85rem; background: var(--black); color: var(--white);
+  border-bottom: var(--border); font: 700 .8rem var(--font-mono);
+}
+.os-win-bar.yellow { background: var(--yellow); color: var(--black); }
+.os-win-dots { display: flex; gap: .4rem; align-items: center; }
+.os-box { width: 12px; height: 12px; border: 2px solid var(--black); display: inline-block; }
+.os-win-body { padding: 1.5rem; }
+.os-title { font: 800 clamp(2.5rem, 5vw, 4.2rem)/.9 var(--font-display); letter-spacing: -.04em; margin-bottom: 1rem; }
+.os-right { display: flex; flex-direction: column; gap: 1.5rem; }
+.os-log-row {
+  display: flex; justify-content: space-between; gap: .75rem;
+  padding: .5rem 0; border-bottom: 2px solid var(--ink); font: .8rem var(--font-mono);
+}
+.os-log-row:last-child { border-bottom: none; }
+
+@media (max-width: 900px) {
+  .os-desktop { grid-template-columns: 1fr; }
+  .os-icons { flex-direction: row; }
+}
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <nav class="menubar" aria-label="Main">
-    <strong>■ Stampede</strong><a href="#">Features</a><a href="#">Pricing</a><a href="#">Help</a>
-    <span class="clock" aria-hidden="true">Day 41 · 09:41</span>
-  </nav>
-  <main id="main" class="desktop">
-    <ul class="icons" aria-label="Shortcuts">
-      <li><a href="#"><span class="ico" aria-hidden="true">✓</span>today.log</a></li>
-      <li><a href="#"><span class="ico" aria-hidden="true">≡</span>streaks</a></li>
-      <li><a href="#"><span class="ico" aria-hidden="true">↗</span>share.card</a></li>
+  <header class="os-bar">
+    <ul class="os-menu">
+      <li>■ KILN</li>
+      <li>Queries</li>
+      <li>Replay</li>
+      <li>Docs</li>
     </ul>
-    <div class="windows">
-      <section class="window w-hero" aria-labelledby="t">
-        <div class="titlebar" aria-hidden="true"><span class="ctl close"></span><span class="ctl min"></span><span>stampede.app</span><span>v1.0</span></div>
-        <div class="window-body">
-          <h1 id="t">Ship every day<span class="cursor" aria-hidden="true"></span></h1>
-          <p>The habit tracker that stomps out procrastination one tiny daily win at a time.</p>
-          <div class="dialog-actions"><a class="btn btn-primary" href="#">Start your streak</a><a class="btn" href="#">See how it works</a></div>
+    <span>v2.4.0 · 127.0.0.1:4100</span>
+  </header>
+
+  <main id="main" class="os-desktop">
+    <aside class="os-icons" aria-hidden="true">
+      <div class="os-icon"><div class="os-icon-box">&gt;_</div><span>kiln.bin</span></div>
+      <div class="os-icon"><div class="os-icon-box">DB</div><span>app.sqlite</span></div>
+      <div class="os-icon"><div class="os-icon-box">⇄</div><span>replay.log</span></div>
+    </aside>
+
+    <section class="os-win" style="padding:0">
+      <div class="os-win-bar">
+        <span class="os-win-dots"><span class="os-box" style="background:var(--pink)"></span><span class="os-box" style="background:var(--yellow)"></span> kiln-cli</span>
+        <span>6.2 MB</span>
+      </div>
+      <div class="os-win-body">
+        <h1 class="os-title">ZERO<br>CLOUD.<br>ZERO LAG_</h1>
+        <p style="margin-bottom:1.25rem">Local-first SQLite &amp; HTTP debugger in one 6 MB binary. Sub-millisecond queries, instant replay, no login wall.</p>
+        <div class="hero-cta" style="margin-top:0">
+          <a class="btn btn-primary" href="#trace">Install CLI</a>
+          <a class="btn" href="#trace">Read Docs</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="os-right">
+      <section class="os-win" style="padding:0">
+        <div class="os-win-bar yellow">
+          <span class="os-win-dots"><span class="os-box" style="background:var(--pink)"></span> bench.exe</span>
+          <span>LOCAL</span>
+        </div>
+        <div class="os-win-body" style="background:var(--yellow-light)">
+          <div style="font:700 .75rem var(--font-mono);letter-spacing:.1em">P99 QUERY LATENCY</div>
+          <div class="stat-number" style="margin:.3rem 0 .6rem">1.4 ms</div>
+          <progress class="nb-progress" value="92" max="100" aria-label="92% faster than Electron tools"></progress>
         </div>
       </section>
-      <div>
-        <section class="window w-yellow" aria-labelledby="s">
-          <div class="titlebar" aria-hidden="true"><span class="ctl close"></span><span>streak.exe</span><span>—</span></div>
-          <div class="window-body"><h2 id="s" class="stat-label">Current streak</h2><div class="stat-number">41 days</div>
-            <div class="progress" role="img" aria-label="71% to next milestone"><span></span></div></div>
-        </section>
-        <section class="window w-file" aria-labelledby="f">
-          <div class="titlebar" aria-hidden="true"><span class="ctl close"></span><span>features.txt</span><span>3 items</span></div>
-          <div class="window-body">
-            <h2 id="f" class="visually-hidden">Features</h2>
-            <ul class="file-list">
-              <li><strong>one-tap-logging</strong>Menu bar, phone or shortcut. Under 2 seconds.</li>
-              <li><strong>guilt-free-streaks</strong>Planned rest days keep the streak alive.</li>
-              <li><strong>build-in-public</strong>Export your week as a shareable card.</li>
-            </ul>
-          </div>
-        </section>
-      </div>
+
+      <section class="os-win" id="trace" style="padding:0;transform:rotate(-1deg)">
+        <div class="os-win-bar">
+          <span>trace.log</span>
+          <span>3 queries</span>
+        </div>
+        <div class="os-win-body" style="padding:1rem 1.25rem">
+          <div class="os-log-row"><span>SELECT * FROM jobs</span><strong>0.3 ms</strong></div>
+          <div class="os-log-row"><span>POST /api/webhooks</span><strong>1.1 ms</strong></div>
+          <div class="os-log-row"><span>EXPLAIN idx_users</span><strong>0.2 ms</strong></div>
+        </div>
+      </section>
     </div>
   </main>
 </body>

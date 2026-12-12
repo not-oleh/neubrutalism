@@ -58,7 +58,7 @@ Start a new session and you are ready to go.
 Invoke the skill directly — or just ask for *"a neubrutalist portfolio site"* and it triggers on its own:
 
 ```text
-/neubrutalism:neubrutalism landing page for my habit-tracking app
+/neubrutalism:neubrutalism landing page for my local-first CLI debugger
 ```
 
 Before writing a line of code, Claude reads your workspace (`package.json`, framework configs, stylesheets, existing routes) and automatically picks one of three modes:
@@ -85,13 +85,13 @@ For new pages and full redesigns, Claude does not gamble on a single layout. It 
 
 Each direction varies **layout structure, type scale, border/shadow weight, and palette** — not just accent colors. Mix and match freely (*"A's layout with C's colors"*), or skip straight to the build by naming a direction or saying *"just build it"*.
 
-This is the real picker from the example project, `directions/index.html` with three mockups of the same hero:
+This is the real picker from the example project ([`examples/kiln/`](examples/kiln/)), showing three desktop mockups of the same CLI tool hero:
 
 <p align="center">
-  <img src="assets/directions-preview.png" alt="The directions picker: three mockups of the Stampede landing page side by side, A Poster, B Bento and C Retro OS" width="100%" />
+  <img src="assets/directions-preview.png" alt="The directions picker: three desktop mockups of the KILN CLI landing page side by side — A Swiss-Brutal, B Bento, and C Retro OS" width="100%" />
 </p>
 
-> See the finished landing page and all three mockups in [`examples/stampede/`](examples/stampede/).
+> See the finished landing page and all three mockups in [`examples/kiln/`](examples/kiln/).
 
 ---
 
@@ -128,7 +128,7 @@ Every component in [`base.css`](skills/neubrutalism/base.css) is built from stri
 | [`skills/neubrutalism/base.scoped.css`](skills/neubrutalism/base.scoped.css) | Same CSS wrapped in `@scope (.nb)` for Mode B. Generated via [`scripts/build-scoped.sh`](scripts/build-scoped.sh) |
 | [`skills/neubrutalism/base.layered.css`](skills/neubrutalism/base.layered.css) | Same CSS split into `@layer base` / `@layer components` for Mode C. Generated via [`scripts/build-layered.sh`](scripts/build-layered.sh) |
 | [`scripts/check-css.sh`](scripts/check-css.sh) | CI check that fails if `base.scoped.css`, `base.layered.css`, or any inlined example drifts from `base.css` |
-| [`examples/stampede/`](examples/stampede/) | Reference landing page built with the skill, plus its three direction mockups in [`examples/stampede/directions/`](examples/stampede/directions/) |
+| [`examples/kiln/`](examples/kiln/) | Reference landing page for **KILN** (a local-first SQLite &amp; HTTP CLI debugger), plus its three direction mockups in [`examples/kiln/directions/`](examples/kiln/directions/) |
 
 <details>
 <summary><strong>Editing base.css &amp; running CSS sync checks</strong></summary>
