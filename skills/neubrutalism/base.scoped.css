@@ -77,6 +77,10 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; 
 a:hover { background: var(--yellow); color: var(--black); }
 ::selection { background: var(--yellow); color: var(--black); }
 mark { background: var(--yellow); padding: .1em .3em; border-bottom: 2px solid var(--black); }
+code, kbd, samp { font-family: var(--font-mono); font-size: .9em; }
+:not(pre) > code { padding: .1em .35em; background: var(--surface-2); border: var(--border-thin); }
+pre { overflow-x: auto; padding: var(--space-md); font: .9rem/1.6 var(--font-mono); tab-size: 2; color: var(--white); background: var(--black); border: var(--border); box-shadow: var(--shadow); }
+pre code { font-size: inherit; }
 p + p { margin-top: 1em; }
 *:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 
@@ -157,7 +161,8 @@ section { padding: var(--space-4xl) 0; position: relative; }
 
 /* ---------- BUTTON ---------- */
 .btn {
-  display: inline-block; padding: .75rem 1.5rem; font: 700 1rem var(--font-heading);
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; /* 44px tap target at every width */
+  padding: .75rem 1.5rem; font: 700 1rem var(--font-heading);
   text-decoration: none; cursor: pointer; background: var(--surface); color: var(--text);
   border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
   transition: transform .1s ease, box-shadow .1s ease;
@@ -170,6 +175,9 @@ section { padding: var(--space-4xl) 0; position: relative; }
 .btn-pink, .btn-pink:hover { background: var(--pink); color: var(--black); }
 .btn-blue, .btn-blue:hover { background: var(--blue); color: var(--black); }
 .btn-green, .btn-green:hover { background: var(--green); color: var(--black); }
+.btn-orange, .btn-orange:hover { background: var(--orange); color: var(--black); }
+.btn-purple, .btn-purple:hover { background: var(--purple); color: var(--black); }
+.btn-cyan, .btn-cyan:hover { background: var(--cyan); color: var(--black); }
 .btn-small { padding: .5rem 1rem; font-size: .875rem; box-shadow: var(--shadow-sm); }
 .btn-small:hover { box-shadow: var(--shadow); }
 .btn-small:active { box-shadow: none; } /* after :hover, same specificity */
@@ -245,9 +253,26 @@ section { padding: var(--space-4xl) 0; position: relative; }
 
 /* ---------- TABS: <div class="nb-tabs" role="tablist"> + <button class="nb-tab" role="tab" aria-selected="true" aria-controls="…">; arrow-key JS is yours ---------- */
 .nb-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: var(--space-md); }
-.nb-tab { padding: .6rem 1.1rem; font: 700 .9rem var(--font-heading); color: var(--text); background: var(--surface); border: var(--border); cursor: pointer; }
+.nb-tab { min-height: 44px; padding: .6rem 1.1rem; font: 700 .9rem var(--font-heading); color: var(--text); background: var(--surface); border: var(--border); cursor: pointer; }
 .nb-tab:hover { background: var(--yellow-light); }
 .nb-tab[aria-selected="true"] { background: var(--yellow); color: var(--black); box-shadow: var(--shadow-sm); } /* fill + shadow: not colour alone */
+
+/* ---------- ACCORDION: <details class="nb-accordion"><summary>Question</summary><div>Answer</div></details>, no JS ---------- */
+.nb-accordion { background: var(--surface); border: var(--border); box-shadow: var(--shadow-sm); }
+.nb-accordion + .nb-accordion { margin-top: var(--space-sm); }
+.nb-accordion summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); min-height: 44px; padding: .75rem var(--space-md); font: 700 1.05rem var(--font-heading); cursor: pointer; list-style: none; }
+.nb-accordion summary::-webkit-details-marker { display: none; }
+.nb-accordion summary::after { content: '+'; flex-shrink: 0; font: 700 1.25rem/1 var(--font-mono); }
+.nb-accordion summary:hover { background: var(--yellow-light); }
+.nb-accordion[open] summary { background: var(--yellow); color: var(--black); border-bottom: var(--border); } /* after :hover, same specificity */
+.nb-accordion[open] summary::after { content: '\2212'; }
+.nb-accordion > :not(summary) { padding: var(--space-sm) var(--space-md); }
+
+/* ---------- PROGRESS: <progress class="nb-progress" value="60" max="100"> with a visible text label (never the bar alone) ---------- */
+.nb-progress { appearance: none; display: block; width: 100%; height: 24px; color: var(--green); background: var(--surface-2); border: var(--border); border-radius: 0; box-shadow: var(--shadow-sm); }
+.nb-progress::-webkit-progress-bar { background: var(--surface-2); }
+.nb-progress::-webkit-progress-value { background: var(--green); }
+.nb-progress::-moz-progress-bar { background: var(--green); }
 
 /* ---------- FOOTER ---------- */
 .footer { background: var(--black); color: var(--white); border-top: var(--border-thick); padding: var(--space-3xl) 0 var(--space-xl); }

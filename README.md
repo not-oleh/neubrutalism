@@ -41,12 +41,13 @@ Ask Claude for a website and get **real neubrutalism**: thick black borders, har
 Start a new session and you are ready to go.
 
 <details>
-<summary><strong>Other install methods (manual skill folder &amp; Claude.ai)</strong></summary>
+<summary><strong>Other install methods (manual skill folder, Claude.ai &amp; other agents)</strong></summary>
 
 <br />
 
 - **Without the plugin system:** copy [`skills/neubrutalism/`](skills/neubrutalism/) into `~/.claude/skills/` (all projects) or `.claude/skills/` inside a single project.
 - **Claude.ai (web &amp; desktop chat):** zip the `skills/neubrutalism/` folder and upload it under **Settings → Capabilities → Skills**.
+- **Other coding agents** (Codex, Cursor, Gemini CLI, and anything else that reads the standard `SKILL.md` format): `npx skills add not-oleh/neubrutalism`, or copy `skills/neubrutalism/` into that agent's skills folder.
 
 </details>
 
@@ -84,7 +85,13 @@ For new pages and full redesigns, Claude does not gamble on a single layout. It 
 
 Each direction varies **layout structure, type scale, border/shadow weight, and palette** — not just accent colors. Mix and match freely (*"A's layout with C's colors"*), or skip straight to the build by naming a direction or saying *"just build it"*.
 
-> See a complete landing page and its three direction mockups in [`examples/stampede/`](examples/stampede/).
+This is the real picker from the example project, `directions/index.html` with three mockups of the same hero:
+
+<p align="center">
+  <img src="assets/directions-preview.png" alt="The directions picker: three mockups of the Stampede landing page side by side, A Poster, B Bento and C Retro OS" width="100%" />
+</p>
+
+> See the finished landing page and all three mockups in [`examples/stampede/`](examples/stampede/).
 
 ---
 
@@ -116,7 +123,8 @@ Every component in [`base.css`](skills/neubrutalism/base.css) is built from stri
 | File | What it is |
 | :--- | :--- |
 | [`skills/neubrutalism/SKILL.md`](skills/neubrutalism/SKILL.md) | The complete rulebook: mode detection, direction workflow, grammar, Tailwind/shadcn integration, accessibility, calibration, and done checklist |
-| [`skills/neubrutalism/base.css`](skills/neubrutalism/base.css) | Drop-in tokens and components (nav, hero, marquee, cards, buttons, badges, forms, table, toasts, alerts, dialog, tabs, footer, dark theme, responsive shadows) |
+| [`skills/neubrutalism/base.css`](skills/neubrutalism/base.css) | Drop-in tokens and components (nav, hero, marquee, cards, buttons, badges, forms, table, toasts, alerts, dialog, tabs, accordion, progress, code blocks, footer, dark theme, responsive shadows) |
+| [`skills/neubrutalism/references/tailwind-shadcn.md`](skills/neubrutalism/references/tailwind-shadcn.md) | Copy-paste Tailwind v3/v4 tokens and shadcn/ui `globals.css`, `button.tsx`, `card.tsx`, loaded only when the project uses them |
 | [`skills/neubrutalism/base.scoped.css`](skills/neubrutalism/base.scoped.css) | Same CSS wrapped in `@scope (.nb)` for Mode B. Generated via [`scripts/build-scoped.sh`](scripts/build-scoped.sh) |
 | [`skills/neubrutalism/base.layered.css`](skills/neubrutalism/base.layered.css) | Same CSS split into `@layer base` / `@layer components` for Mode C. Generated via [`scripts/build-layered.sh`](scripts/build-layered.sh) |
 | [`scripts/check-css.sh`](scripts/check-css.sh) | CI check that fails if `base.scoped.css`, `base.layered.css`, or any inlined example drifts from `base.css` |
