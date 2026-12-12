@@ -1,5 +1,6 @@
 #!/bin/sh
 # Regenerates skills/neubrutalism/base.scoped.css from base.css. Run it after every edit to base.css.
+# Optional arg: an absolute output path (scripts/check-css.sh uses it to compare without writing).
 set -e
 cd "$(dirname "$0")/../skills/neubrutalism"
 {
@@ -12,4 +13,4 @@ cd "$(dirname "$0")/../skills/neubrutalism"
     -e 's/^\( *\)body {/\1:scope {/' \
     -e 's/\[data-theme="dark"\]/:is(:scope[data-theme="dark"], [data-theme="dark"] :scope)/g'
   echo '}'
-} > base.scoped.css
+} > "${1:-base.scoped.css}"

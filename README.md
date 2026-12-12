@@ -42,6 +42,7 @@ For a new page, Claude first builds **three small mockups in different direction
 | `skills/neubrutalism/SKILL.md` | The rules: workflow, the grammar (borders, shadows, color, type, layout), accessibility, when to tone it down, and a done checklist |
 | `skills/neubrutalism/base.css` | Drop-in tokens and components (nav, hero, marquee, cards, buttons, badges, forms, table, toasts, footer, dark theme, responsive shadow scaling), adapted from neubrutalism.com |
 | `skills/neubrutalism/base.scoped.css` | The same CSS wrapped in `@scope (.nb)`, for adding a UI to an existing app without touching its other pages. Generated: after editing `base.css`, run `scripts/build-scoped.sh` |
+| `scripts/check-css.sh` | Fails if `base.scoped.css` or an example's inlined copy no longer matches `base.css`. Run it before committing |
 | `examples/stampede/` | A test landing page built with the skill, plus three direction mockups in `directions/` |
 
 ## The rules in one breath
