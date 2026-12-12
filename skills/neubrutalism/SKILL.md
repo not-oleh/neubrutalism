@@ -27,15 +27,7 @@ Then:
 ## Mode B — new UI in an existing project
 
 - **Use the project's stack, not a standalone file.** Build pages and components where the project keeps them (e.g. `app/` or `pages/` in Next.js, `src/` in Vite, `templates/` in Flask or Django, `resources/views` in Laravel), using its router, its component patterns, its TypeScript or JS, and its package manager. Don't add a framework or library the project doesn't have.
-- **Scope base.css so it can't touch the existing app.** Existing projects often already define `--bg`, `--text`, `--border`, `--shadow` or `--radius` with other meanings (the Vite React starter does), and base.css's element rules (`*` reset, `body`, `section`, `a`, `h1`–`h4`) would restyle every existing page. Save base.css into the project as `neubrutalism.css` with these edits, and wrap it:
-  ```css
-  /* neubrutalism.css: base.css scoped to .nb */
-  @scope (.nb) {
-    /* base.css here, with every `:root {` → `:scope {`, `body {` → `:scope {`,
-       and every `[data-theme="dark"]` → `:is(:scope[data-theme="dark"], [data-theme="dark"] :scope)`
-       (inside @scope a bare `[data-theme="dark"] mark` would only match a theme attribute *inside* .nb) */
-  }
-  ```
+- **Scope base.css so it can't touch the existing app.** Existing projects often already define `--bg`, `--text`, `--border`, `--shadow` or `--radius` with other meanings (the Vite React starter does), and base.css's element rules (`*` reset, `body`, `section`, `a`, `h1`–`h4`) would restyle every existing page. Copy [base.scoped.css](base.scoped.css) into the project as `neubrutalism.css`, unchanged: it is base.css already wrapped in `@scope (.nb)`, with tokens on `.nb` and dark mode working from either `<html data-theme="dark">` or `.nb[data-theme="dark"]`.
   Import it once (from the new UI's root component or the global stylesheet), and put the new UI inside one `<div className="nb">`. Everything inside is neubrutalist; nothing outside changes. Check this: record a few computed styles of existing elements before and after, and they must be identical.
 - **With Tailwind**, expose the tokens to utilities instead of hard-coding values:
   - v4 (`@import "tailwindcss"` in CSS): add `@theme inline { --color-ink: var(--ink); --color-paper: var(--bg); --color-surface: var(--surface); --color-yellow: var(--yellow); --color-pink: var(--pink); …; --shadow-nb-sm: var(--shadow-sm); --shadow-nb: var(--shadow); --shadow-nb-lg: var(--shadow-lg); }`. Then use `border-3 border-ink shadow-nb bg-yellow`. Fonts go in a **plain** `@theme { --font-display: 'Syne', sans-serif; --font-heading: 'Space Grotesk', sans-serif; --font-sans: 'Inter', sans-serif; --font-mono: 'Space Mono', monospace; }`, because `--font-display: var(--font-display)` in `@theme inline` would reference itself.
