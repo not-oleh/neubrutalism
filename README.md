@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href=".claude-plugin/plugin.json"><img src="https://img.shields.io/badge/VERSION-1.3.1-FFD23F?style=flat-square&labelColor=000000" alt="Version 1.3.1" /></a>
+  <a href=".claude-plugin/plugin.json"><img src="https://img.shields.io/badge/VERSION-1.4.0-FFD23F?style=flat-square&labelColor=000000" alt="Version 1.4.0" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-88D498?style=flat-square&labelColor=000000" alt="MIT License" /></a>
   <a href="https://github.com/not-oleh/neubrutalism/actions/workflows/check.yml"><img src="https://img.shields.io/github/actions/workflow/status/not-oleh/neubrutalism/check.yml?branch=main&style=flat-square&label=CSS%20SYNC&labelColor=000000&color=74B9FF" alt="CSS Sync CI" /></a>
   <a href="https://neubrutalism.com"><img src="https://img.shields.io/badge/DESIGN%20SYSTEM-NEUBRUTALISM.COM-FF6B6B?style=flat-square&labelColor=000000" alt="neubrutalism.com design system" /></a>
