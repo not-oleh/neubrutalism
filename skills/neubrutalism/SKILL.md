@@ -27,12 +27,13 @@ Then:
 ## Mode B — new UI in an existing project
 
 - **Use the project's stack, not a standalone file.** Build pages and components where the project keeps them (e.g. `app/` or `pages/` in Next.js, `src/` in Vite, `templates/` in Flask or Django, `resources/views` in Laravel), using its router, its component patterns, its TypeScript or JS, and its package manager. Don't add a framework or library the project doesn't have.
-- **Scope base.css so it can't touch the existing app.** Existing projects often already define `--bg`, `--text`, `--border`, `--shadow` or `--radius` with other meanings (the Vite React starter does), and base.css's element rules (`*` reset, `body`, `section`, `a`, `h1`–`h4`) would restyle every existing page. Save base.css into the project as `neubrutalism.css` with three edits, and wrap it:
+- **Scope base.css so it can't touch the existing app.** Existing projects often already define `--bg`, `--text`, `--border`, `--shadow` or `--radius` with other meanings (the Vite React starter does), and base.css's element rules (`*` reset, `body`, `section`, `a`, `h1`–`h4`) would restyle every existing page. Save base.css into the project as `neubrutalism.css` with these edits, and wrap it:
   ```css
   /* neubrutalism.css: base.css scoped to .nb */
   @scope (.nb) {
-    /* base.css here, with `:root {` → `:scope {`, `body {` → `:scope {`,
-       and `[data-theme="dark"] {` → `:scope[data-theme="dark"], [data-theme="dark"] :scope {` */
+    /* base.css here, with every `:root {` → `:scope {`, `body {` → `:scope {`,
+       and every `[data-theme="dark"]` → `:is(:scope[data-theme="dark"], [data-theme="dark"] :scope)`
+       (inside @scope a bare `[data-theme="dark"] mark` would only match a theme attribute *inside* .nb) */
   }
   ```
   Import it once (from the new UI's root component or the global stylesheet), and put the new UI inside one `<div className="nb">`. Everything inside is neubrutalist; nothing outside changes. Check this: record a few computed styles of existing elements before and after, and they must be identical.
@@ -57,7 +58,7 @@ Then:
 ## Mode A — building a standalone page
 
 1. Default output: one self-contained `index.html` (inline `<style>`, Google Fonts `<link>`, vanilla JS only where needed). Use another stack only if the user names one.
-2. **Read [base.css](base.css) and inline it in full** as the first thing in `<style>`. It holds the tokens and every canonical component (nav, hero, marquee, card, button, badge, section label, pullquote, stats, form controls, toast, footer, responsive shadow scaling, reduced motion, dark theme). Use its classes; add page-specific CSS after it, built only from its tokens. **Don't re-declare `display`, `position` or grid columns for base.css classes** (`.hero-decor`, `.nav-links`, `.grid-*`): page CSS comes later and would override base.css's responsive rules. Put any page-specific layout changes in your own media queries. base.css also styles bare `section` (8rem vertical padding) and `h1`–`h4`: if you use `<section>` for a card or window, reset its padding.
+2. **Read [base.css](base.css) and inline it in full** as the first thing in `<style>`. It holds the tokens and every canonical component (nav, hero, marquee, card, button, badge, section label, pullquote, stats, form controls, table, toast, footer, responsive shadow scaling, reduced motion, dark theme). Use its classes; add page-specific CSS after it, built only from its tokens. **Don't re-declare `display`, `position` or grid columns for base.css classes** (`.hero-decor`, `.nav-links`, `.grid-*`): page CSS comes later and would override base.css's responsive rules. Put any page-specific layout changes in your own media queries. base.css also styles bare `section` (8rem vertical padding) and `h1`–`h4`: if you use `<section>` for a card or window, reset its padding.
 3. Add the fonts:
    ```html
    <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -105,7 +106,7 @@ The directions must differ in **layout structure, type scale, border and shadow 
 - Mono (Space Mono): section labels like `01 — FEATURES`, badges, stat labels, meta, code. Uppercase with wide tracking.
 - Other valid pairings: Bebas Neue / Plus Jakarta Sans 700 / DM Sans / JetBrains Mono, or Archivo Black / Outfit 700 / Inter / Space Mono.
 
-**Interaction** — the button pattern is always: border + flat fill + hard shadow. **Hover**: `translate(-2px,-2px)` and the shadow grows to `lg`. **Active**: `translate(2px,2px)` and the shadow disappears, so it physically presses in. Clickable cards lift the same way; static cards don't. Inputs on focus get a blue outline, a bigger shadow and a 1px lift. Nav links get a border, small shadow and yellow fill on hover. Text links: 2px underline, yellow background on hover; text selection is yellow.
+**Interaction** — the button pattern is always: border + flat fill + hard shadow. **Hover**: `translate(-2px,-2px)` and the shadow grows to `lg`. **Active**: `translate(2px,2px)` and the shadow disappears, so it physically presses in. `.card` lifts the same way on hover (as upstream); give cards that aren't clickable `.card-flat` so they don't promise a click. Inputs on focus get a blue outline, a bigger shadow and a 1px lift. Nav links get a border, small shadow and yellow fill on hover. Text links: 2px underline, yellow background on hover; text selection is yellow.
 
 **Layout** — "broken but not random." A real grid underneath (`max-width: 1200px`, generous `8rem` section padding). Disrupt it only at the **macro** level: decorative cards stacked beside the hero, each rotated a few degrees (−3°, 2°, −1°) with `shadow-lg`; overlapping panels; a rotated sticker badge; full-bleed colour bands separated by 4px rules; a black marquee strip under the hero. Keep the **micro** level mechanically aligned: labels, fields, buttons, nav and reading order. Once disruption hurts comprehension it's sabotage, not expression.
 
@@ -126,7 +127,7 @@ Skip link → sticky white nav (display-font wordmark, 4px bottom border) → ye
 
 ## Calibrate to context
 
-Full volume for portfolios, creator sites, SaaS and product landing pages, dev tools, events and web3. Turn it down (same tokens, calmer layout, fewer accents, smaller shadows) for cart and checkout, dashboards, dense tables, settings and long-form reading: loud hero, calm flows. For banking, insurance, healthcare or government, say that neubrutalism tends to read as unserious there, and offer **soft neubrutalism**: the same border and shadow grammar with muted colour and generous spacing. If the user wants dark mode, set `data-theme="dark"` on `<html>`. Borders and shadows go light, accents stay loud, and anything with an accent fill keeps black text (`.on-accent`).
+Full volume for portfolios, creator sites, SaaS and product landing pages, dev tools, events and web3. Turn it down (same tokens, calmer layout, fewer accents, smaller shadows) for cart and checkout, dashboards, dense tables (`.nb-table` in a `.nb-table-wrap`), settings and long-form reading: loud hero, calm flows. For banking, insurance, healthcare or government, say that neubrutalism tends to read as unserious there, and offer **soft neubrutalism**: the same border and shadow grammar with muted colour and generous spacing. If the user wants dark mode, set `data-theme="dark"` on `<html>`. Borders and shadows go light, accents stay loud, and anything with an accent fill keeps black text (`.on-accent`).
 
 ## Done checklist
 

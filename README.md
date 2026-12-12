@@ -40,7 +40,7 @@ For a new page, Claude first builds **three small mockups in different direction
 | File | What it is |
 |---|---|
 | `skills/neubrutalism/SKILL.md` | The rules: workflow, the grammar (borders, shadows, color, type, layout), accessibility, when to tone it down, and a done checklist |
-| `skills/neubrutalism/base.css` | Drop-in tokens and components (nav, hero, marquee, cards, buttons, badges, forms, toasts, footer, dark theme, responsive shadow scaling), adapted from neubrutalism.com |
+| `skills/neubrutalism/base.css` | Drop-in tokens and components (nav, hero, marquee, cards, buttons, badges, forms, table, toasts, footer, dark theme, responsive shadow scaling), adapted from neubrutalism.com |
 | `examples/stampede/` | A test landing page built with the skill, plus three direction mockups in `directions/` |
 
 ## The rules in one breath
