@@ -75,6 +75,7 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   font-family: var(--font-body); font-size: 1.125rem; line-height: 1.7;
   color: var(--text); background: var(--bg);
+  text-align: start; letter-spacing: normal; /* don't inherit a host app's centring when scoped */
   -webkit-font-smoothing: antialiased; overflow-x: hidden;
 }
 img { max-width: 100%; display: block; }
@@ -130,6 +131,8 @@ section { padding: var(--space-4xl) 0; position: relative; }
 /* ---------- HERO ---------- */
 .hero { background: var(--yellow); color: var(--black); border-bottom: var(--border-thick); padding: var(--space-3xl) 0 var(--space-4xl); position: relative; overflow: hidden; }
 .hero-title { font: 800 clamp(3.5rem, 10vw, 9rem) var(--font-display); line-height: .9; letter-spacing: -.04em; margin-bottom: var(--space-lg); }
+/* headlines longer than ~3 short words: still huge, but the longest word must fit (never break words) */
+.hero-title-long { font-size: clamp(2.25rem, 6vw, 5rem); line-height: .95; }
 .hero-subtitle { font: 500 clamp(1.25rem, 3vw, 1.75rem)/1.4 var(--font-heading); max-width: 700px; margin-bottom: var(--space-xl); }
 .hero-cta { display: inline-flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
 .hero .container { position: relative; }
@@ -252,6 +255,7 @@ section { padding: var(--space-4xl) 0; position: relative; }
   .nav-links { order: 3; width: 100%; margin-left: 0; overflow-x: auto; }
   .hero { padding: var(--space-2xl) 0; }
   .hero-title { font-size: clamp(2.5rem, 12vw, 5rem); }
+  .hero-title-long { font-size: clamp(2rem, 9vw, 3.5rem); }
   .footer-bottom { flex-direction: column; text-align: center; }
 }
 @media (max-width: 480px) {
@@ -273,7 +277,6 @@ section { padding: var(--space-4xl) 0; position: relative; }
   .nav, .marquee, .hero-decor { display: none; }
   .card { box-shadow: none; break-inside: avoid; }
 }
-
 
 /* Direction A — Poster: heavier strokes, giant type, flat colour blocks */
 :root { --border: 4px solid var(--ink); --border-thick: 6px solid var(--ink); --shadow: 8px 8px 0 0 var(--ink); --shadow-lg: 12px 12px 0 0 var(--ink); }
