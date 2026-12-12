@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" width="1000" height="380" role="img" aria-label="Neubrutalism Grammar Specimen: color tokens, border weights, zero-blur shadow tiers, and button interaction states.">
+  <!-- Paper container -->
+  <rect x="4" y="4" width="992" height="372" fill="#FFFDF5" stroke="#000000" stroke-width="3" />
+
+  <!-- TOP ROW: COLOR SWATCHES -->
+  <text x="24" y="34" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.2" fill="#000000">PALETTE // USE 1–3 ACCENTS ON #FFFDF5 · BLACK TEXT ON EVERY ACCENT (WCAG AA ≥ 4.5:1)</text>
+
+  <!-- 9 Swatches across -->
+  <!-- 1. Paper -->
+  <g transform="translate(24, 46)">
+    <rect x="3" y="3" width="98" height="62" fill="#000000" />
+    <rect x="0" y="0" width="98" height="62" fill="#FFFDF5" stroke="#000000" stroke-width="2" />
+    <text x="8" y="24" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700" fill="#000000">PAPER</text>
+    <text x="8" y="48" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10" fill="#000000">#FFFDF5</text>
+  </g>
+  <!-- 2. Ink -->
+  <g transform="translate(130, 46)">
+    <rect x="3" y="3" width="98" height="62" fill="#000000" />
+    <rect x="0" y="0" width="98" height="62" fill="#000000" stroke="#000000" stroke-width="2" />
+    <text x="8" y="24" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700" fill="#FFD23F">INK</text>
+    <text x="8" y="48" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10" fill="#FFFDF5">#000000</text>
+  </g>
+  <!-- 3. Yellow -->
+  <g transform="translate(236, 46)">
+    <rect x="3" y="3" width="98" height="62" fill="#000000" />
+    <rect x="0" y="0" width="98" height="62" fill="#FFD23F" stroke="#000000" stroke-width="2" />
+    <text x="8" y="24" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700" fill="#000000">YELLOW</text>
+    <text x="8" y="48" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10" fill="#000000">#FFD23F</text>
+  </g>
+  <!-- 4. Pink -->
+  <g transform="translate(342, 46)">
+    <rect x="3" y="3" width="98" height="62" fill="#000000" />
+    <rect x="0" y="0" width="98" height="62" fill="#FF6B6B" stroke="#000000" stroke-width="2" />
+    <text x="8" y="24" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700" fill="#000000">PINK</text>
+    <text x="8" y="48" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10" fill="#000000">#FF6B6B</text>
+  </g>
+  <!-- 5. Blue -->
+  <g transform="translate(448, 46)">
+    <rect x="3" y="3" width="98" height="62" fill="#000000" />
+    <rect x="0" y="0" width="98" height="62" fill="#74B9FF" stroke="#000000" stroke-width="2" />
+    <text x="8" y="24" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700" fill="#000000">BLUE</text>
+    <text x="8" y="48" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10" fill="#000000">#74B9FF</text>
+  </g>
+  <!-- 6. Green -->
+  <g transform="translate(554, 46)">
+    <rect x="3" y="3" width="98" height="62" fill="#000000" />
+    <rect x="0" y="0" width="98" height="62" fill="#88D498" stroke="#000000" stroke-width="2" />
+    <text x="8" y="24" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700" fill="#000000">GREEN</text>
+    <text x="8" y="48" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10" fill="#000000">#88D498</text>
+  </g>
+  <!-- 7. Orange -->
+  <g transform="translate(660, 46)">
+    <rect x="3" y="3" width="98" height="62" fill="#000000" />
+    <rect x="0" y="0" width="98" height="62" fill="#FFA552" stroke="#000000" stroke-width="2" />
+    <text x="8" y="24" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700" fill="#000000">ORANGE</text>
+    <text x="8" y="48" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10" fill="#000000">#FFA552</text>
+  </g>
+  <!-- 8. Purple -->
+  <g transform="translate(766, 46)">
+    <rect x="3" y="3" width="98" height="62" fill="#000000" />
+    <rect x="0" y="0" width="98" height="62" fill="#B8A9FA" stroke="#000000" stroke-width="2" />
+    <text x="8" y="24" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700" fill="#000000">PURPLE</text>
+    <text x="8" y="48" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10" fill="#000000">#B8A9FA</text>
+  </g>
+  <!-- 9. Cyan -->
+  <g transform="translate(872, 46)">
+    <rect x="3" y="3" width="102" height="62" fill="#000000" />
+    <rect x="0" y="0" width="102" height="62" fill="#7FDBDA" stroke="#000000" stroke-width="2" />
+    <text x="8" y="24" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700" fill="#000000">CYAN</text>
+    <text x="8" y="48" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10" fill="#000000">#7FDBDA</text>
+  </g>
+
+  <!-- Divider -->
+  <line x1="24" y1="132" x2="976" y2="132" stroke="#000000" stroke-width="3" />
+
+  <!-- BOTTOM LEFT: SHADOW TIERS -->
+  <text x="24" y="160" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.2" fill="#000000">SHADOW TIERS // BLUR ALWAYS 0</text>
+
+  <!-- sm 3px -->
+  <g transform="translate(24, 178)">
+    <rect x="3" y="3" width="98" height="66" fill="#000000" />
+    <rect x="0" y="0" width="98" height="66" fill="#FFFFFF" stroke="#000000" stroke-width="3" />
+    <text x="49" y="30" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="15" font-weight="900" fill="#000000">SM</text>
+    <text x="49" y="50" text-anchor="middle" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" fill="#000000">3px 3px 0</text>
+  </g>
+  <!-- md 5px -->
+  <g transform="translate(140, 178)">
+    <rect x="5" y="5" width="98" height="66" fill="#000000" />
+    <rect x="0" y="0" width="98" height="66" fill="#FFFFFF" stroke="#000000" stroke-width="3" />
+    <text x="49" y="30" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="15" font-weight="900" fill="#000000">MD</text>
+    <text x="49" y="50" text-anchor="middle" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" fill="#000000">5px 5px 0</text>
+  </g>
+  <!-- lg 8px -->
+  <g transform="translate(256, 178)">
+    <rect x="8" y="8" width="98" height="66" fill="#000000" />
+    <rect x="0" y="0" width="98" height="66" fill="#FFFFFF" stroke="#000000" stroke-width="3" />
+    <text x="49" y="30" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="15" font-weight="900" fill="#000000">LG</text>
+    <text x="49" y="50" text-anchor="middle" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" fill="#000000">8px 8px 0</text>
+  </g>
+  <!-- xl 12px -->
+  <g transform="translate(372, 178)">
+    <rect x="12" y="12" width="98" height="66" fill="#000000" />
+    <rect x="0" y="0" width="98" height="66" fill="#FFFFFF" stroke="#000000" stroke-width="3" />
+    <text x="49" y="30" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="15" font-weight="900" fill="#000000">XL</text>
+    <text x="49" y="50" text-anchor="middle" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" fill="#000000">12px 12px</text>
+  </g>
+
+  <!-- Border weights strip -->
+  <text x="24" y="294" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.2" fill="#000000">BORDERS // RADIUS ALWAYS 0</text>
+  <rect x="24" y="310" width="136" height="42" fill="#FFFFFF" stroke="#000000" stroke-width="2" />
+  <text x="92" y="335" text-anchor="middle" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700" fill="#000000">2px THIN</text>
+
+  <rect x="174" y="310" width="142" height="42" fill="#FFFFFF" stroke="#000000" stroke-width="3" />
+  <text x="245" y="335" text-anchor="middle" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700" fill="#000000">3px DEFAULT</text>
+
+  <rect x="330" y="310" width="142" height="42" fill="#FFFFFF" stroke="#000000" stroke-width="4" />
+  <text x="401" y="335" text-anchor="middle" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700" fill="#000000">4px THICK</text>
+
+  <!-- Vertical divider -->
+  <line x1="504" y1="132" x2="504" y2="376" stroke="#000000" stroke-width="3" />
+
+  <!-- BOTTOM RIGHT: BUTTON INTERACTION PHYSICS -->
+  <text x="530" y="160" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.2" fill="#000000">INTERACTION // LIFT ON HOVER, PRESS ON CLICK</text>
+
+  <!-- Rest state -->
+  <g transform="translate(530, 184)">
+    <rect x="5" y="5" width="128" height="46" fill="#000000" />
+    <rect x="0" y="0" width="128" height="46" fill="#FFD23F" stroke="#000000" stroke-width="3" />
+    <text x="64" y="28" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="13" font-weight="900" fill="#000000">REST</text>
+    <text x="64" y="72" text-anchor="middle" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10" fill="#000000">shadow: 5px</text>
+  </g>
+
+  <text x="670" y="212" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="16" font-weight="700" fill="#000000">→</text>
+
+  <!-- Hover state (lifted -2,-2, shadow 8px) -->
+  <g transform="translate(692, 180)">
+    <rect x="8" y="8" width="128" height="46" fill="#000000" />
+    <rect x="0" y="0" width="128" height="46" fill="#FFD23F" stroke="#000000" stroke-width="3" />
+    <text x="64" y="28" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="13" font-weight="900" fill="#000000">HOVER</text>
+    <text x="64" y="76" text-anchor="middle" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10" fill="#000000">-2px,-2px · 8px</text>
+  </g>
+
+  <text x="836" y="212" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="16" font-weight="700" fill="#000000">→</text>
+
+  <!-- Active state (pressed +2,+2, shadow 0) -->
+  <g transform="translate(856, 188)">
+    <rect x="0" y="0" width="118" height="46" fill="#FFD23F" stroke="#000000" stroke-width="3" />
+    <text x="59" y="28" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="13" font-weight="900" fill="#000000">ACTIVE</text>
+    <text x="59" y="68" text-anchor="middle" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10" fill="#000000">+2px,+2px · 0px</text>
+  </g>
+
+  <!-- Focus & A11y callout -->
+  <g transform="translate(530, 294)">
+    <rect x="4" y="4" width="444" height="58" fill="#000000" />
+    <rect x="0" y="0" width="444" height="58" fill="#E3F2FD" stroke="#000000" stroke-width="3" />
+    <!-- Simulated focus ring -->
+    <rect x="14" y="14" width="124" height="30" fill="#FFFFFF" stroke="#74B9FF" stroke-width="3" />
+    <rect x="18" y="18" width="116" height="22" fill="#000000" />
+    <text x="76" y="33" text-anchor="middle" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10" font-weight="700" fill="#FFFFFF">FOCUS RING</text>
+    <text x="154" y="26" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700" fill="#000000">outline: 3px solid #74B9FF</text>
+    <text x="154" y="44" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10" fill="#000000">Reduced motion + skip link + WCAG AA built in</text>
+  </g>
+</svg>

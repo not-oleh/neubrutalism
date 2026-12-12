@@ -1,59 +1,149 @@
-# neubrutalism — a Claude Code skill
+<p align="center">
+  <img src="assets/hero.svg" alt="NEUBRUTALISM — a Claude Code skill. Thick black borders, hard zero-blur shadows, square corners, flat loud colors." width="100%" />
+</p>
 
-Ask Claude for a website and get real neubrutalism: thick black borders, hard zero-blur shadows, square corners, flat loud colors, giant display type over calm body text. The rules and the CSS come straight from [neubrutalism.com](https://neubrutalism.com)'s own design system.
+<p align="center">
+  <a href=".claude-plugin/plugin.json"><img src="https://img.shields.io/badge/VERSION-1.3.0-FFD23F?style=flat-square&labelColor=000000" alt="Version 1.3.0" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-88D498?style=flat-square&labelColor=000000" alt="MIT License" /></a>
+  <a href="https://github.com/not-oleh/neubrutalism/actions/workflows/check.yml"><img src="https://img.shields.io/github/actions/workflow/status/not-oleh/neubrutalism/check.yml?branch=main&style=flat-square&label=CSS%20SYNC&labelColor=000000&color=74B9FF" alt="CSS Sync CI" /></a>
+  <a href="https://neubrutalism.com"><img src="https://img.shields.io/badge/DESIGN%20SYSTEM-NEUBRUTALISM.COM-FF6B6B?style=flat-square&labelColor=000000" alt="neubrutalism.com design system" /></a>
+</p>
 
-## Install
+<p align="center">
+  <strong><a href="#01--install">INSTALL</a></strong> &nbsp;■&nbsp;
+  <strong><a href="#02--use--three-modes">THREE MODES</a></strong> &nbsp;■&nbsp;
+  <strong><a href="#03--pick-a-direction-first">DIRECTIONS</a></strong> &nbsp;■&nbsp;
+  <strong><a href="#04--the-grammar">THE GRAMMAR</a></strong> &nbsp;■&nbsp;
+  <strong><a href="#05--whats-inside">WHAT'S INSIDE</a></strong> &nbsp;■&nbsp;
+  <strong><a href="#06--credits--license">CREDITS</a></strong>
+</p>
 
-In Claude Code:
+---
 
-```
+Ask Claude for a website and get **real neubrutalism**: thick black borders, hard zero-blur shadows, square corners, flat loud colors, and giant display type over calm body text. The rules, tokens, and component CSS come straight from [neubrutalism.com](https://neubrutalism.com)'s own design system.
+
+> **Neubrutalism is a theme layer on a conventional UX skeleton** — not permission to abandon interaction standards. Explicitness over subtlety, personality over invisibility, memorable structure over perfect polish.
+
+---
+
+## `01 — INSTALL`
+
+### Claude Code Plugin (recommended)
+
+```bash
 /plugin marketplace add not-oleh/neubrutalism
 ```
-```
+
+```bash
 /plugin install neubrutalism@neubrutalism
 ```
 
-Then start a new session.
+Start a new session and you are ready to go.
 
-**Without the plugin system:** copy `skills/neubrutalism/` into `~/.claude/skills/` (all projects) or `.claude/skills/` in a project.
+<details>
+<summary><strong>Other install methods (manual skill folder &amp; Claude.ai)</strong></summary>
 
-**Claude.ai (web and desktop chat):** zip the `skills/neubrutalism/` folder and upload it under Settings → Capabilities → Skills.
+<br />
 
-## Use
+- **Without the plugin system:** copy [`skills/neubrutalism/`](skills/neubrutalism/) into `~/.claude/skills/` (all projects) or `.claude/skills/` inside a single project.
+- **Claude.ai (web &amp; desktop chat):** zip the `skills/neubrutalism/` folder and upload it under **Settings → Capabilities → Skills**.
 
-```
+</details>
+
+---
+
+## `02 — USE & THREE MODES`
+
+Invoke the skill directly — or just ask for *"a neubrutalist portfolio site"* and it triggers on its own:
+
+```text
 /neubrutalism:neubrutalism landing page for my habit-tracking app
 ```
 
-Or just ask for "a neubrutalist portfolio site". The skill triggers on its own.
+Before writing a line of code, Claude reads your workspace (`package.json`, framework configs, stylesheets, existing routes) and automatically picks one of three modes:
 
-It reads your project first and works in one of three modes:
+<p align="center">
+  <img src="assets/modes.svg" alt="Mode A: New Site, Mode B: Add New UI in Existing Project, Mode C: Redesign" width="100%" />
+</p>
 
-- **New site**: empty folder → a self-contained `index.html`.
-- **New UI in an existing project**: builds inside your stack (React, Next.js, Vue, Tailwind, shadcn/ui, server templates), scoped with `@scope (.nb)` so your existing pages don't change.
-- **Redesign**: restyles an existing generic or AI-looking UI in place. It keeps your content, routes, behaviour and tests, and strips the gradients, blur and rounded corners.
+| Mode | When it triggers | What Claude builds |
+| :--- | :--- | :--- |
+| **A. New site** | Empty folder or no existing UI stack | One self-contained `index.html` with [`base.css`](skills/neubrutalism/base.css) inlined, Google Fonts, and vanilla JS only where needed. |
+| **B. New UI in existing project** | Existing app or framework, no UI for this feature yet | Builds inside your stack (React, Next.js, Vue, Tailwind, shadcn/ui, server templates) using [`base.scoped.css`](skills/neubrutalism/base.scoped.css) wrapped in `@scope (.nb)` so existing pages never change. |
+| **C. Redesign** | Existing generic or AI-looking UI to restyle in place | Keeps your routes, copy, handlers, and tests intact; strips gradients, blur, and rounded corners; brings in [`base.layered.css`](skills/neubrutalism/base.layered.css) (`@layer base` / `@layer components`) so Tailwind utilities still win. |
 
-For a new page, Claude first builds **three small mockups in different directions** (for example Poster, Bento, Retro OS), shows them side by side and asks which one you want. Only then does it build the full site. Skip this step by naming a direction or saying "just build it".
+---
 
-## What's inside
+## `03 — PICK A DIRECTION FIRST`
+
+For new pages and full redesigns, Claude does not gamble on a single layout. It builds **three distinct, self-contained mockups** (`directions/a.html`, `b.html`, `c.html`) using your real copy, opens them side by side in `directions/index.html`, and asks which direction you want — only then building the full site.
+
+<p align="center">
+  <img src="assets/directions.svg" alt="Six built-in visual directions: Classic, Poster, Bento, Zine, Retro OS, and Swiss-Brutal" width="100%" />
+</p>
+
+Each direction varies **layout structure, type scale, border/shadow weight, and palette** — not just accent colors. Mix and match freely (*"A's layout with C's colors"*), or skip straight to the build by naming a direction or saying *"just build it"*.
+
+> See a complete landing page and its three direction mockups in [`examples/stampede/`](examples/stampede/).
+
+---
+
+## `04 — THE GRAMMAR`
+
+Every component in [`base.css`](skills/neubrutalism/base.css) is built from strict tokens — no one-off borders, no soft `rgba` shadows, no gradients.
+
+<p align="center">
+  <img src="assets/grammar.svg" alt="Neubrutalism Grammar Specimen: color tokens, zero-blur shadow tiers, border weights, and button hover/active interaction states" width="100%" />
+</p>
+
+### The rules in one breath
+
+| Rule | Spec |
+| :--- | :--- |
+| **Borders** | `3px solid #000` default · `2px` badges &amp; dividers · `4px` nav, hero &amp; section rules |
+| **Shadows** | Hard offset, **blur always `0`** · `3px` sm · `5px` md · `8px` lg · `12px` xl · shrinks on mobile |
+| **Corners** | `border-radius: 0` everywhere |
+| **Colors** | Off-white `#FFFDF5` base + `#000` ink + **1–3 loud accents** · flat fills only · faint 3% dot grid allowed |
+| **Typography** | `Syne` 800 display · `Space Grotesk` 700 headings · `Inter` 400 calm body (`1.125rem / 1.7`) · `Space Mono` labels |
+| **Interaction** | Hover lifts `(-2px, -2px)` with `8px` shadow · Active presses `(+2px, +2px)` with `0px` shadow · `3px` blue focus ring |
+| **Accessibility** | Black text on every accent (`≥ 4.5:1` ✓, never white on accent ✕) · skip link · `prefers-reduced-motion` · `data-theme="dark"` |
+| **Layout** | Broken at the **macro** level (rotated hero cards, marquee, full-bleed bands); mechanically aligned at the **micro** level |
+
+---
+
+## `05 — WHAT'S INSIDE`
 
 | File | What it is |
-|---|---|
-| `skills/neubrutalism/SKILL.md` | The rules: workflow, the grammar (borders, shadows, color, type, layout), accessibility, when to tone it down, and a done checklist |
-| `skills/neubrutalism/base.css` | Drop-in tokens and components (nav, hero, marquee, cards, buttons, badges, forms, table, toasts, alerts, dialog, tabs, footer, dark theme, responsive shadow scaling), adapted from neubrutalism.com |
-| `skills/neubrutalism/base.scoped.css` | The same CSS wrapped in `@scope (.nb)`, for adding a UI to an existing app without touching its other pages. Generated: after editing `base.css`, run `scripts/build-scoped.sh` |
-| `skills/neubrutalism/base.layered.css` | The same CSS split into `@layer base` / `@layer components`, for restyling a whole existing app so Tailwind utilities still win. Generated: run `scripts/build-layered.sh` |
-| `scripts/check-css.sh` | Fails if `base.scoped.css`, `base.layered.css` or an example's inlined copy no longer matches `base.css`. Runs in CI on every push |
-| `examples/stampede/` | A test landing page built with the skill, plus three direction mockups in `directions/` |
+| :--- | :--- |
+| [`skills/neubrutalism/SKILL.md`](skills/neubrutalism/SKILL.md) | The complete rulebook: mode detection, direction workflow, grammar, Tailwind/shadcn integration, accessibility, calibration, and done checklist |
+| [`skills/neubrutalism/base.css`](skills/neubrutalism/base.css) | Drop-in tokens and components (nav, hero, marquee, cards, buttons, badges, forms, table, toasts, alerts, dialog, tabs, footer, dark theme, responsive shadows) |
+| [`skills/neubrutalism/base.scoped.css`](skills/neubrutalism/base.scoped.css) | Same CSS wrapped in `@scope (.nb)` for Mode B. Generated via [`scripts/build-scoped.sh`](scripts/build-scoped.sh) |
+| [`skills/neubrutalism/base.layered.css`](skills/neubrutalism/base.layered.css) | Same CSS split into `@layer base` / `@layer components` for Mode C. Generated via [`scripts/build-layered.sh`](scripts/build-layered.sh) |
+| [`scripts/check-css.sh`](scripts/check-css.sh) | CI check that fails if `base.scoped.css`, `base.layered.css`, or any inlined example drifts from `base.css` |
+| [`examples/stampede/`](examples/stampede/) | Reference landing page built with the skill, plus its three direction mockups in [`examples/stampede/directions/`](examples/stampede/directions/) |
 
-## The rules in one breath
+<details>
+<summary><strong>Editing base.css &amp; running CSS sync checks</strong></summary>
 
-3px black borders · `5px 5px 0 0 #000` shadows, blur always 0 · `border-radius: 0` · no gradients · 1–3 accents on an off-white base · Syne / Space Grotesk / Inter / Space Mono · lift on hover, press on click · black text on accents (contrast ≥ 4.5:1) · broken-but-not-random layouts.
+<br />
 
-## Credits
+`base.scoped.css` and `base.layered.css` are generated from `skills/neubrutalism/base.css`. After modifying `base.css`, regenerate and verify:
 
-The design system, tokens and component CSS are adapted from [neubrutalism.com](https://github.com/neubrutalism/neubrutalism.com) (MIT). See [NOTICE](NOTICE).
+```bash
+sh scripts/build-scoped.sh
+sh scripts/build-layered.sh
+sh scripts/check-css.sh
+```
 
-## License
+</details>
 
-MIT. See [LICENSE](LICENSE).
+---
+
+## `06 — CREDITS & LICENSE`
+
+- **Design system, tokens, and component CSS:** adapted from [neubrutalism.com](https://github.com/neubrutalism/neubrutalism.com) (MIT). See [`NOTICE`](NOTICE).
+- **License:** MIT. See [`LICENSE`](LICENSE).
+
+<p align="center">
+  <img src="assets/footer.svg" alt="NEUBRUTALISM — Explicitness over subtlety. Personality over invisibility. MIT." width="100%" />
+</p>

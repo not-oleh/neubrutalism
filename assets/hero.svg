@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440" role="img" aria-label="Neubrutalism — a Claude Code skill. Thick black borders, hard zero-blur shadows, square corners, flat loud colors.">
+  <defs>
+    <!-- 3% dot-grid texture (.pattern-dots from base.css) -->
+    <pattern id="dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#000000" fill-opacity="0.06" />
+    </pattern>
+  </defs>
+
+  <!-- Outer hard shadow (8px offset, zero blur) -->
+  <rect x="16" y="16" width="976" height="416" fill="#000000" />
+
+  <!-- Main hero container (Yellow #FFD23F + 4px black border) -->
+  <rect x="8" y="8" width="976" height="416" fill="#FFD23F" stroke="#000000" stroke-width="4" />
+  <rect x="10" y="10" width="972" height="366" fill="url(#dots)" />
+
+  <!-- Top sticky-style mini header bar -->
+  <rect x="8" y="8" width="976" height="48" fill="#FFFFFF" stroke="#000000" stroke-width="4" />
+  <text x="32" y="39" font-family="'Arial Black', 'Helvetica Neue', system-ui, sans-serif" font-size="20" font-weight="900" letter-spacing="-0.5" fill="#000000">NEUBRUTALISM</text>
+
+  <!-- Header right mono pills -->
+  <rect x="654" y="21" width="142" height="26" fill="#000000" />
+  <rect x="651" y="18" width="142" height="26" fill="#FFFDF5" stroke="#000000" stroke-width="2" />
+  <text x="722" y="35" text-anchor="middle" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="0.8" fill="#000000">CLAUDE CODE</text>
+
+  <rect x="810" y="21" width="152" height="26" fill="#000000" />
+  <rect x="807" y="18" width="152" height="26" fill="#FF6B6B" stroke="#000000" stroke-width="2" />
+  <text x="883" y="35" text-anchor="middle" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="0.8" fill="#000000">SKILL · v1.3.0</text>
+
+  <!-- Rotated pink badge above title -->
+  <g transform="translate(38, 76) rotate(-1.5)">
+    <rect x="3" y="3" width="290" height="30" fill="#000000" />
+    <rect x="0" y="0" width="290" height="30" fill="#FF6B6B" stroke="#000000" stroke-width="2" />
+    <text x="145" y="20" text-anchor="middle" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.2" fill="#000000">NEUBRUTALISM.COM DESIGN SYSTEM</text>
+  </g>
+
+  <!-- Giant stacked display title -->
+  <text x="36" y="176" font-family="'Arial Black', Impact, 'Helvetica Neue', sans-serif" font-size="74" font-weight="900" letter-spacing="-3" fill="#000000">NEU</text>
+  <text x="36" y="242" font-family="'Arial Black', Impact, 'Helvetica Neue', sans-serif" font-size="74" font-weight="900" letter-spacing="-3" fill="#000000">BRUTAL</text>
+  <text x="36" y="308" font-family="'Arial Black', Impact, 'Helvetica Neue', sans-serif" font-size="74" font-weight="900" letter-spacing="-3" fill="#000000">ISM.</text>
+
+  <!-- Subtitle (two crisp lines, clear of right cards) -->
+  <text x="38" y="336" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" font-size="17" font-weight="700" fill="#000000">Real neubrutalism on command —</text>
+  <text x="38" y="358" font-family="'Helvetica Neue', Arial, system-ui, sans-serif" font-size="17" font-weight="700" fill="#000000">zero blur, zero gradients, zero fluff.</text>
+
+  <!-- Decorative stacked rotated cards (right side, mirroring hero-decor) -->
+  <!-- Card 1: White, rotated -3deg -->
+  <g transform="translate(548, 86) rotate(-3)">
+    <rect x="8" y="8" width="206" height="128" fill="#000000" />
+    <rect x="0" y="0" width="206" height="128" fill="#FFFDF5" stroke="#000000" stroke-width="3" />
+    <rect x="0" y="0" width="206" height="30" fill="#000000" />
+    <text x="14" y="20" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="#FFD23F">01 // STRUCTURE</text>
+    <text x="14" y="64" font-family="'Arial Black', 'Helvetica Neue', sans-serif" font-size="22" font-weight="900" fill="#000000">3PX INK</text>
+    <text x="14" y="88" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="700" fill="#000000">border: 3px solid #000;</text>
+    <text x="14" y="108" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="700" fill="#000000">border-radius: 0;</text>
+  </g>
+
+  <!-- Card 2: Pink #FF6B6B, rotated +2.5deg -->
+  <g transform="translate(744, 108) rotate(2.5)">
+    <rect x="8" y="8" width="204" height="122" fill="#000000" />
+    <rect x="0" y="0" width="204" height="122" fill="#FF6B6B" stroke="#000000" stroke-width="3" />
+    <rect x="14" y="14" width="96" height="22" fill="#FFFDF5" stroke="#000000" stroke-width="2" />
+    <text x="62" y="29" text-anchor="middle" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="10" font-weight="700" fill="#000000">BLUR: 0PX</text>
+    <text x="14" y="68" font-family="'Arial Black', 'Helvetica Neue', sans-serif" font-size="19" font-weight="900" fill="#000000">HARD SHADOW</text>
+    <text x="14" y="92" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="700" fill="#000000">5px 5px 0 0 #000</text>
+  </g>
+
+  <!-- Card 3: Blue #74B9FF, rotated -1.2deg -->
+  <g transform="translate(618, 224) rotate(-1.2)">
+    <rect x="8" y="8" width="290" height="114" fill="#000000" />
+    <rect x="0" y="0" width="290" height="114" fill="#74B9FF" stroke="#000000" stroke-width="3" />
+    <text x="16" y="32" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="#000000">WORKFLOW // 3 MODES</text>
+    <text x="16" y="62" font-family="'Arial Black', 'Helvetica Neue', sans-serif" font-size="17" font-weight="900" fill="#000000">PICK A DIRECTION FIRST</text>
+    <!-- Mini button inside card -->
+    <rect x="19" y="79" width="128" height="24" fill="#000000" />
+    <rect x="16" y="76" width="128" height="24" fill="#FFD23F" stroke="#000000" stroke-width="2" />
+    <text x="80" y="92" text-anchor="middle" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700" fill="#000000">A / B / C MOCKUPS</text>
+
+    <rect x="159" y="79" width="114" height="24" fill="#000000" />
+    <rect x="156" y="76" width="114" height="24" fill="#88D498" stroke="#000000" stroke-width="2" />
+    <text x="213" y="92" text-anchor="middle" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700" fill="#000000">WCAG AA ✓</text>
+  </g>
+
+  <!-- Bottom Black Marquee Strip (4px top border) -->
+  <rect x="8" y="376" width="976" height="48" fill="#000000" />
+  <line x1="8" y1="376" x2="984" y2="376" stroke="#000000" stroke-width="4" />
+  <text x="496" y="406" text-anchor="middle" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="14" font-weight="700" letter-spacing="2" fill="#FFD23F">
+    3PX BORDERS  ■  ZERO BLUR  ■  SQUARE CORNERS  ■  FLAT COLORS  ■  @SCOPE (.NB)  ■  @LAYER  ■  WCAG AA
+  </text>
+</svg>

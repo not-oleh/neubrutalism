@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 112" width="1000" height="112" role="img" aria-label="Neubrutalism — Explicitness over subtlety. Personality over invisibility.">
+  <!-- Hard yellow accent offset behind black footer -->
+  <rect x="10" y="10" width="984" height="96" fill="#FFD23F" stroke="#000000" stroke-width="3" />
+  <!-- Main black footer band -->
+  <rect x="4" y="4" width="984" height="96" fill="#000000" stroke="#000000" stroke-width="4" />
+
+  <text x="32" y="44" font-family="'Arial Black', 'Helvetica Neue', sans-serif" font-size="22" font-weight="900" letter-spacing="-0.5" fill="#FFD23F">NEUBRUTALISM</text>
+  <text x="32" y="72" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="700" fill="#FFFDF5">EXPLICITNESS OVER SUBTLETY · PERSONALITY OVER INVISIBILITY</text>
+
+  <!-- Right badge -->
+  <rect x="758" y="32" width="204" height="36" fill="#FFD23F" />
+  <text x="860" y="55" text-anchor="middle" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="700" fill="#000000">MIT · NEUBRUTALISM.COM</text>
+</svg>

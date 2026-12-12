@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 290" width="1000" height="290" role="img" aria-label="Three automatic modes: A. New Site, B. New UI in Existing Project, C. Redesign.">
+  <!-- Background paper frame -->
+  <rect x="4" y="4" width="992" height="282" fill="#FFFDF5" stroke="#000000" stroke-width="3" />
+
+  <!-- CARD A: New Site -->
+  <g transform="translate(24, 24)">
+    <rect x="6" y="6" width="298" height="236" fill="#000000" />
+    <rect x="0" y="0" width="298" height="236" fill="#FFFFFF" stroke="#000000" stroke-width="3" />
+    <!-- Header band -->
+    <rect x="0" y="0" width="298" height="58" fill="#FFD23F" stroke="#000000" stroke-width="3" />
+    <rect x="14" y="14" width="76" height="26" fill="#000000" />
+    <text x="52" y="31" text-anchor="middle" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="700" fill="#FFD23F">MODE A</text>
+    <text x="104" y="35" font-family="'Arial Black', 'Helvetica Neue', sans-serif" font-size="20" font-weight="900" fill="#000000">NEW SITE</text>
+
+    <!-- Body -->
+    <text x="18" y="90" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#000000">Empty folder → standalone page</text>
+    <text x="18" y="118" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#000000">• One self-contained index.html</text>
+    <text x="18" y="140" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#000000">• Inlines base.css in full</text>
+    <text x="18" y="162" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#000000">• Google Fonts + vanilla JS only</text>
+
+    <!-- Token tag -->
+    <rect x="21" y="191" width="166" height="28" fill="#000000" />
+    <rect x="18" y="188" width="166" height="28" fill="#FFF3C4" stroke="#000000" stroke-width="2" />
+    <text x="101" y="206" text-anchor="middle" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700" fill="#000000">inline: base.css</text>
+  </g>
+
+  <!-- CARD B: New UI in Existing Project -->
+  <g transform="translate(348, 24)">
+    <rect x="6" y="6" width="298" height="236" fill="#000000" />
+    <rect x="0" y="0" width="298" height="236" fill="#FFFFFF" stroke="#000000" stroke-width="3" />
+    <!-- Header band -->
+    <rect x="0" y="0" width="298" height="58" fill="#74B9FF" stroke="#000000" stroke-width="3" />
+    <rect x="14" y="14" width="76" height="26" fill="#000000" />
+    <text x="52" y="31" text-anchor="middle" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="700" fill="#74B9FF">MODE B</text>
+    <text x="104" y="35" font-family="'Arial Black', 'Helvetica Neue', sans-serif" font-size="20" font-weight="900" fill="#000000">ADD NEW UI</text>
+
+    <!-- Body -->
+    <text x="18" y="90" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#000000">Inside your existing stack</text>
+    <text x="18" y="118" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#000000">• React, Next.js, Vue, Tailwind, shadcn</text>
+    <text x="18" y="140" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#000000">• Wrapped in @scope (.nb)</text>
+    <text x="18" y="162" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#000000">• Existing pages stay untouched</text>
+
+    <!-- Token tag -->
+    <rect x="21" y="191" width="206" height="28" fill="#000000" />
+    <rect x="18" y="188" width="206" height="28" fill="#E3F2FD" stroke="#000000" stroke-width="2" />
+    <text x="121" y="206" text-anchor="middle" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700" fill="#000000">base.scoped.css · .nb</text>
+  </g>
+
+  <!-- CARD C: Redesign -->
+  <g transform="translate(672, 24)">
+    <rect x="6" y="6" width="298" height="236" fill="#000000" />
+    <rect x="0" y="0" width="298" height="236" fill="#FFFFFF" stroke="#000000" stroke-width="3" />
+    <!-- Header band -->
+    <rect x="0" y="0" width="298" height="58" fill="#FF6B6B" stroke="#000000" stroke-width="3" />
+    <rect x="14" y="14" width="76" height="26" fill="#000000" />
+    <text x="52" y="31" text-anchor="middle" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="700" fill="#FF6B6B">MODE C</text>
+    <text x="104" y="35" font-family="'Arial Black', 'Helvetica Neue', sans-serif" font-size="20" font-weight="900" fill="#000000">REDESIGN</text>
+
+    <!-- Body -->
+    <text x="18" y="90" font-family="'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#000000">Restyle generic / AI UI in place</text>
+    <text x="18" y="118" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#000000">• Keeps routes, copy, logic &amp; tests</text>
+    <text x="18" y="140" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#000000">• Strips blur, gradients &amp; radii</text>
+    <text x="18" y="162" font-family="'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#000000">• Layered so Tailwind utils still win</text>
+
+    <!-- Token tag -->
+    <rect x="21" y="191" width="218" height="28" fill="#000000" />
+    <rect x="18" y="188" width="218" height="28" fill="#FFE0E0" stroke="#000000" stroke-width="2" />
+    <text x="127" y="206" text-anchor="middle" font-family="'SFMono-Regular', Consolas, Menlo, monospace" font-size="11" font-weight="700" fill="#000000">base.layered.css · @layer</text>
+  </g>
+</svg>
