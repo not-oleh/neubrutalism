@@ -1,0 +1,11 @@
+{
+  "name": "neubrutalism",
+  "version": "1.0.0",
+  "description": "Build neubrutalist websites and UI: thick black borders, hard zero-blur shadows, square corners, flat loud colors, giant display type. Based on the neubrutalism.com design system, with a pick-a-direction step before full builds.",
+  "author": {
+    "name": "Oleh Hnatkovskyi",
+    "url": "https://github.com/not-oleh"
+  },
+  "license": "MIT",
+  "keywords": ["neubrutalism", "neobrutalism", "design", "ui", "css", "landing-page"]
+}

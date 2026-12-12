@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "neubrutalism",
+  "description": "A Claude Code skill for building neubrutalist websites and UI.",
+  "owner": {
+    "name": "Oleh Hnatkovskyi",
+    "url": "https://github.com/not-oleh"
+  },
+  "plugins": [
+    {
+      "name": "neubrutalism",
+      "description": "Build neubrutalist websites and UI that follow the neubrutalism.com design system.",
+      "source": "./",
+      "category": "design"
+    }
+  ]
+}
