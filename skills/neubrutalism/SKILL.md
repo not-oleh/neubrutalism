@@ -30,7 +30,7 @@ Then:
 - **Scope base.css so it can't touch the existing app.** Existing projects often already define `--bg`, `--text`, `--border`, `--shadow` or `--radius` with other meanings (the Vite React starter does), and base.css's element rules (`*` reset, `body`, `section`, `a`, `h1`–`h4`) would restyle every existing page. Copy [base.scoped.css](base.scoped.css) into the project as `neubrutalism.css`, unchanged: it is base.css already wrapped in `@scope (.nb)`, with tokens on `.nb` and dark mode working from either `<html data-theme="dark">` or `.nb[data-theme="dark"]`.
   Import it once (from the new UI's root component or the global stylesheet), and put the new UI inside one `<div className="nb">`. Everything inside is neubrutalist; nothing outside changes. Check this: record a few computed styles of existing elements before and after, and they must be identical.
 - **With Tailwind**, expose the tokens to utilities instead of hard-coding values:
-  - v4 (`@import "tailwindcss"` in CSS): add `@theme inline { --color-ink: var(--ink); --color-paper: var(--bg); --color-surface: var(--surface); --color-yellow: var(--yellow); --color-pink: var(--pink); …; --shadow-nb-sm: var(--shadow-sm); --shadow-nb: var(--shadow); --shadow-nb-lg: var(--shadow-lg); }`. Then use `border-3 border-ink shadow-nb bg-yellow`. Fonts go in a **plain** `@theme { --font-display: 'Syne', sans-serif; --font-heading: 'Space Grotesk', sans-serif; --font-sans: 'Inter', sans-serif; --font-mono: 'Space Mono', monospace; }`, because `--font-display: var(--font-display)` in `@theme inline` would reference itself.
+  - v4 (`@import "tailwindcss"` in CSS): add `@theme inline { --color-ink: var(--ink); --color-paper: var(--bg); --color-surface: var(--surface); --color-yellow: var(--yellow); --color-pink: var(--pink); --color-blue: var(--blue); --color-green: var(--green); --color-orange: var(--orange); --color-purple: var(--purple); --color-cyan: var(--cyan); --color-red: var(--red); --color-black: var(--black); --color-white: var(--white); --shadow-nb-sm: var(--shadow-sm); --shadow-nb: var(--shadow); --shadow-nb-lg: var(--shadow-lg); }`. Then use `border-3 border-ink shadow-nb bg-yellow`. Fonts go in a **plain** `@theme { --font-display: 'Syne', sans-serif; --font-heading: 'Space Grotesk', sans-serif; --font-sans: 'Inter', sans-serif; --font-mono: 'Space Mono', monospace; }`, because `--font-display: var(--font-display)` in `@theme inline` would reference itself.
   - Tailwind v4 has its own `container` utility, which beats base.css's `.container` and drops the centring. Redefine it: `@utility container { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: var(--space-md); }`.
   - v3 (`tailwind.config.js`): the same tokens under `theme.extend` (`colors`, `boxShadow`, `fontFamily`, `borderWidth: {3: '3px'}`), and `corePlugins: { container: false }`.
 - **With a component library** (shadcn/ui, MUI, Chakra, …), restyle the library's components instead of building a second set next to them: set its radius to 0, its border and ring colours to ink, and its shadows to the hard tokens; edit the variants (e.g. shadcn's `button.tsx` cva) to add the lift and press behaviour.
@@ -62,7 +62,7 @@ Then:
 
 Build three small, real mockups of the same page, let the user pick one, and only then build the full site.
 
-**1. Make 3 distinct directions** as separate self-contained files `directions/a.html`, `directions/b.html` and `directions/c.html`, next to where the final page will go. Each one inlines base.css and contains a **hero plus one content section only**, using the same real copy from the request, so the comparison is about style, not content. Each mockup must pass the accessibility rules, because the chosen one becomes the real site.
+**1. Make 3 distinct directions** as separate self-contained files `directions/a.html`, `directions/b.html` and `directions/c.html`, in a scratch folder: next to the page in Mode A, but outside the app's source tree in Modes B and C (e.g. `.neubrutalism-directions/`), so they can't confuse the framework or linters. Each one inlines base.css and contains a **hero plus one content section only**, using the same real copy from the request, so the comparison is about style, not content. Each mockup must pass the accessibility rules, because the chosen one becomes the real site.
 
 Pick the 3 that fit the request best from this list (or invent one), and push each all the way:
 
@@ -79,7 +79,7 @@ The directions must differ in **layout structure, type scale, border and shadow 
 
 **3. Ask.** One question, "Which direction?", with options A, B and C (label: the direction's name; description: what makes it different). Use AskUserQuestion if it's available, otherwise ask in plain text. Accept mixes such as "A's layout with C's colours".
 
-**4. Build** the full page in the chosen direction, starting from its mockup file and extending it with the full anatomy. Keep `directions/` so the user can go back to the other options.
+**4. Build** the full page in the chosen direction, starting from its mockup file and extending it with the full anatomy. Keep `directions/` so the user can go back to the other options; in Modes B and C ask whether to delete it or `.gitignore` it.
 
 ## The grammar
 
@@ -123,7 +123,7 @@ Full volume for portfolios, creator sites, SaaS and product landing pages, dev t
 
 ## Done checklist
 
-- [ ] base.css inlined; every border, shadow and radius comes from a token; no blurred shadows, gradients (beyond the dot texture) or rounded corners.
+- [ ] base.css in place (A: inlined; B: `base.scoped.css` imported, UI wrapped in `.nb`, host styles unchanged; C: layered `neubrutalism.css` imported, old-look grep clean, tests pass); every border, shadow and radius comes from a token; no blurred shadows, gradients (beyond the dot texture) or rounded corners.
 - [ ] 1–3 accents, not the whole palette.
 - [ ] Display font only on hero, headlines, stats and the wordmark; body text calm at 1.125rem / 1.7.
 - [ ] Buttons lift on hover and press on active; every interactive element shows a blue focus ring.
