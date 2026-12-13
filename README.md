@@ -41,14 +41,19 @@ Ask Claude for a website and get **real neubrutalism**: thick black borders, har
 
 Start a new session and you are ready to go.
 
+### Any Coding Agent (Codex, Cursor, Gemini CLI, Copilot, Windsurf, …)
+
+```bash
+npx skills add not-oleh/neubrutalism
+```
+
 <details>
-<summary><strong>Other install methods (manual skill folder, Claude.ai &amp; other agents)</strong></summary>
+<summary><strong>Other install methods (manual skill folder &amp; Claude.ai)</strong></summary>
 
 <br />
 
-- **Without the plugin system:** copy [`skills/neubrutalism/`](skills/neubrutalism/) into `~/.claude/skills/` (all projects) or `.claude/skills/` inside a single project.
+- **Without the plugin system:** copy [`skills/neubrutalism/`](skills/neubrutalism/) into `~/.claude/skills/` (all projects) or `.claude/skills/` inside a single project (or your agent's skills folder).
 - **Claude.ai (web &amp; desktop chat):** zip the `skills/neubrutalism/` folder and upload it under **Settings → Capabilities → Skills**.
-- **Other coding agents** (Codex, Cursor, Gemini CLI, and anything else that reads the standard `SKILL.md` format): `npx skills add not-oleh/neubrutalism`, or copy `skills/neubrutalism/` into that agent's skills folder.
 
 </details>
 
