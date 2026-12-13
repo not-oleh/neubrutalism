@@ -367,7 +367,8 @@ section { padding: var(--space-4xl) 0; position: relative; }
   </style>
   <script>
     (function() {
-      var saved = localStorage.getItem('kiln-theme');
+      var saved = null;
+      try { saved = localStorage.getItem('kiln-theme'); } catch (e) {}
       if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
         document.documentElement.setAttribute('data-theme', 'dark');
       }
@@ -638,7 +639,7 @@ kiln dev ./data/app.sqlite --proxy http://localhost:3000</code></pre>
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       if (next === 'dark') root.setAttribute('data-theme', 'dark');
       else root.removeAttribute('data-theme');
-      localStorage.setItem('kiln-theme', next);
+      try { localStorage.setItem('kiln-theme', next); } catch (e) {}
       syncToggle();
     });
 
