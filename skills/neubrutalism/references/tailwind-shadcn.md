@@ -20,7 +20,9 @@ Put these in the global stylesheet, after `@import "tailwindcss";` and the `neub
 @utility container { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: var(--space-md); }
 ```
 
-Then write `border-3 border-ink shadow-nb bg-yellow font-heading`. With `next/font`, point the `@theme` fonts at the variables it creates (`--font-display: var(--font-syne)`).
+Then write `border-3 border-ink shadow-nb bg-yellow font-heading`. With `next/font`, point the `@theme` fonts at the variables it creates (`--font-display: var(--font-syne)`). Attach the `next/font` `.variable` classes to `<html>` (plain `@theme` resolves them on `:root`), or declare those fonts in `@theme inline`.
+
+**Mode B (`base.scoped.css`) + Tailwind v4:** import it as `@import "./neubrutalism.css" layer(components);`. It is unlayered, so without the layer its resets beat Tailwind's `@layer utilities` and wipe out `p-*`/`m-*`.
 
 ## Tailwind v3
 

@@ -57,7 +57,6 @@
   --yellow-light: #2a2512; --pink-light: #2d191e; --blue-light: #14202f;
   --green-light: #13271b; --orange-light: #2d2414; --purple-light: #1f1b2f;
 }
-[data-theme="dark"] .on-accent { color: #000; } /* add to anything with an accent fill */
 
 /* ---------- BASE ---------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -167,6 +166,8 @@ section { padding: var(--space-4xl) 0; position: relative; }
 .btn:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-lg); background: var(--surface); color: var(--text); }
 .btn:active { transform: translate(2px, 2px); box-shadow: none; }
 .btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.btn[aria-pressed="true"], .btn[aria-pressed="true"]:hover { background: var(--yellow); color: var(--black); box-shadow: var(--shadow-sm); } /* toggle buttons */
+.btn[aria-pressed="true"]:active { box-shadow: none; }
 .btn-primary, .btn-primary:hover { background: var(--black); color: var(--white); }
 .btn-yellow, .btn-yellow:hover { background: var(--yellow); color: var(--black); }
 .btn-pink, .btn-pink:hover { background: var(--pink); color: var(--black); }
@@ -293,6 +294,7 @@ section { padding: var(--space-4xl) 0; position: relative; }
 [data-theme="dark"] .badge-yellow, [data-theme="dark"] .badge-pink, [data-theme="dark"] .badge-blue,
 [data-theme="dark"] .badge-green, [data-theme="dark"] .badge-orange, [data-theme="dark"] .badge-purple,
 [data-theme="dark"] .badge-cyan { color: var(--black); }
+[data-theme="dark"] .on-accent { color: #000; } /* add to anything with an accent fill */
 [data-theme="dark"] .hero-card:nth-child(1) { color: var(--text); } /* the one dark-surface hero card */
 [data-theme="dark"] .nb-input::placeholder, [data-theme="dark"] .nb-textarea::placeholder { color: #8a8a93; }
 [data-theme="dark"] .nb-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23f3f3f6' stroke-width='2' fill='none'/%3E%3C/svg%3E"); }

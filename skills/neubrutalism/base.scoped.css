@@ -61,7 +61,6 @@
   --yellow-light: #2a2512; --pink-light: #2d191e; --blue-light: #14202f;
   --green-light: #13271b; --orange-light: #2d2414; --purple-light: #1f1b2f;
 }
-:is(:scope[data-theme="dark"], [data-theme="dark"] :scope) .on-accent { color: #000; } /* add to anything with an accent fill */
 
 /* ---------- BASE ---------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -170,6 +169,8 @@ section { padding: var(--space-4xl) 0; position: relative; }
 .btn:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-lg); background: var(--surface); color: var(--text); }
 .btn:active { transform: translate(2px, 2px); box-shadow: none; }
 .btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.btn[aria-pressed="true"], .btn[aria-pressed="true"]:hover { background: var(--yellow); color: var(--black); box-shadow: var(--shadow-sm); } /* toggle buttons */
+.btn[aria-pressed="true"]:active { box-shadow: none; }
 .btn-primary, .btn-primary:hover { background: var(--black); color: var(--white); }
 .btn-yellow, .btn-yellow:hover { background: var(--yellow); color: var(--black); }
 .btn-pink, .btn-pink:hover { background: var(--pink); color: var(--black); }
@@ -296,6 +297,7 @@ section { padding: var(--space-4xl) 0; position: relative; }
 :is(:scope[data-theme="dark"], [data-theme="dark"] :scope) .badge-yellow, :is(:scope[data-theme="dark"], [data-theme="dark"] :scope) .badge-pink, :is(:scope[data-theme="dark"], [data-theme="dark"] :scope) .badge-blue,
 :is(:scope[data-theme="dark"], [data-theme="dark"] :scope) .badge-green, :is(:scope[data-theme="dark"], [data-theme="dark"] :scope) .badge-orange, :is(:scope[data-theme="dark"], [data-theme="dark"] :scope) .badge-purple,
 :is(:scope[data-theme="dark"], [data-theme="dark"] :scope) .badge-cyan { color: var(--black); }
+:is(:scope[data-theme="dark"], [data-theme="dark"] :scope) .on-accent { color: #000; } /* add to anything with an accent fill */
 :is(:scope[data-theme="dark"], [data-theme="dark"] :scope) .hero-card:nth-child(1) { color: var(--text); } /* the one dark-surface hero card */
 :is(:scope[data-theme="dark"], [data-theme="dark"] :scope) .nb-input::placeholder, :is(:scope[data-theme="dark"], [data-theme="dark"] :scope) .nb-textarea::placeholder { color: #8a8a93; }
 :is(:scope[data-theme="dark"], [data-theme="dark"] :scope) .nb-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23f3f3f6' stroke-width='2' fill='none'/%3E%3C/svg%3E"); }

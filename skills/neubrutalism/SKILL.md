@@ -27,7 +27,7 @@ Then:
 ## Mode B — new UI in an existing project
 
 - **Use the project's stack, not a standalone file.** Build pages and components where the project keeps them (e.g. `app/` or `pages/` in Next.js, `src/` in Vite, `templates/` in Flask or Django, `resources/views` in Laravel), using its router, its component patterns, its TypeScript or JS, and its package manager. Don't add a framework or library the project doesn't have.
-- **Scope base.css so it can't touch the existing app.** Existing projects often already define `--bg`, `--text`, `--border`, `--shadow` or `--radius` with other meanings (the Vite React starter does), and base.css's element rules (`*` reset, `body`, `section`, `a`, `h1`–`h4`) would restyle every existing page. Copy [base.scoped.css](base.scoped.css) into the project as `neubrutalism.css`, unchanged: it is base.css already wrapped in `@scope (.nb)`, with tokens on `.nb` and dark mode working from either `<html data-theme="dark">` or `.nb[data-theme="dark"]`.
+- **Scope base.css so it can't touch the existing app.** Existing projects often already define `--bg`, `--text`, `--border`, `--shadow` or `--radius` with other meanings (the Vite React starter does), and base.css's element rules (`*` reset, `body`, `section`, `a`, `h1`–`h4`) would restyle every existing page. Copy [base.scoped.css](base.scoped.css) into the project as `neubrutalism.css`, unchanged: it is base.css already wrapped in `@scope (.nb)`, with tokens on `.nb` and dark mode working from either `<html data-theme="dark">` or `.nb[data-theme="dark"]`. With Tailwind v4, import it into a layer (`@import "./neubrutalism.css" layer(components);`): the file is unlayered, so otherwise its `*` reset and `section`/`h1`–`h4` margins and padding beat the `p-*`/`m-*` utilities inside `.nb`.
   Import it once (from the new UI's root component or the global stylesheet), and put the new UI inside one `<div className="nb">`. Everything inside is neubrutalist; nothing outside changes. Check this: record a few computed styles of existing elements before and after, and they must be identical.
 - **With Tailwind or a component library** (shadcn/ui, MUI, Chakra, …), read [references/tailwind-shadcn.md](references/tailwind-shadcn.md) first: it has the Tailwind v4 `@theme` block, the v3 config, the `container` fix, and copy-paste shadcn `globals.css`, `button.tsx` and `card.tsx`. Restyle the library's components instead of building a second set next to them.
 - **Fonts**: load them the framework's way (`next/font/google` in Next.js; otherwise the `<link>` in the root HTML or layout).
@@ -51,7 +51,7 @@ Then:
    ```html
    <link rel="preconnect" href="https://fonts.googleapis.com">
    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
    ```
 
 ## Pick a direction first
