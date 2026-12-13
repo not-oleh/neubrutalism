@@ -118,9 +118,10 @@ Skip link → sticky white nav (display-font wordmark, 4px bottom border) → ye
 Full volume for portfolios, creator sites, SaaS and product landing pages, dev tools, events and web3. Turn it down (same tokens, calmer layout, fewer accents, smaller shadows) for cart and checkout, dashboards, dense tables (`.nb-table` in a `.nb-table-wrap`), settings and long-form reading: loud hero, calm flows. For banking, insurance, healthcare or government, say that neubrutalism tends to read as unserious there, and offer **soft neubrutalism**: the same border and shadow grammar with muted colour and generous spacing. If the user wants dark mode, set `data-theme="dark"` on `<html>`. Borders and shadows go light, accents stay loud, and anything with an accent fill keeps black text (`.on-accent`). For a toggle, use this pattern and don't invent another (in Mode B put it on the `.nb` element instead of `<html>`; with `next-themes`, `attribute="data-theme"` does the same):
 ```html
 <script>/* in <head>, before the body paints: no light flash */
-document.documentElement.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+{ let saved; try { saved = localStorage.theme } catch {} /* localStorage throws in sandboxed iframes */
+  document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
 </script>
-<button class="btn btn-small" type="button" onclick="const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = localStorage.theme = t; this.setAttribute('aria-pressed', t === 'dark')">Dark mode</button>
+<button class="btn btn-small" type="button" onclick="const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.theme = t } catch {} this.setAttribute('aria-pressed', t === 'dark')">Dark mode</button>
 ```
 Set the button's initial `aria-pressed` from the theme on load.
 

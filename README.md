@@ -10,6 +10,7 @@
 </p>
 
 <p align="center">
+  <strong><a href="https://not-oleh.github.io/neubrutalism/examples/kiln/">LIVE DEMO</a></strong> &nbsp;■&nbsp;
   <strong><a href="#01--install">INSTALL</a></strong> &nbsp;■&nbsp;
   <strong><a href="#02--use--three-modes">THREE MODES</a></strong> &nbsp;■&nbsp;
   <strong><a href="#03--pick-a-direction-first">DIRECTIONS</a></strong> &nbsp;■&nbsp;
@@ -91,7 +92,7 @@ This is the real picker from the example project ([`examples/kiln/`](examples/ki
   <img src="assets/directions-preview.png" alt="The directions picker: three desktop mockups of the KILN CLI landing page side by side — A Swiss-Brutal, B Bento, and C Retro OS" width="100%" />
 </p>
 
-> See the finished landing page and all three mockups in [`examples/kiln/`](examples/kiln/).
+> **[Try the live demo](https://not-oleh.github.io/neubrutalism/examples/kiln/)** (hover, press, dark mode, mobile) and **[the three live mockups](https://not-oleh.github.io/neubrutalism/examples/kiln/directions/)**. Source in [`examples/kiln/`](examples/kiln/).
 
 ---
 

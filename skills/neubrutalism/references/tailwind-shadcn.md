@@ -33,6 +33,15 @@ Restyle shadcn's own components; never build a second button or card next to the
 - **Mode B** (scoped, the rest of the app must not change): leave shadcn's `:root` tokens alone. Add the variants below as **new** ones (`nb`, `nbSecondary`, …) and use them only inside `.nb`.
 - **Mode C** (redesign): replace the variants below, and remap shadcn's tokens in `globals.css`.
 
+**Portals in Mode B.** `Dialog`, `Popover`, `DropdownMenu`, `Select`, `Tooltip` and `Sheet` (Radix, and MUI, Chakra and Headless UI too) render into `document.body`, outside `.nb`, so they lose the tokens and the scoped styles. Portal them into an element inside `.nb`, which also picks up a scoped `data-theme`. Don't put `className="nb"` on the content: its page styles (`background: var(--bg)`, the 1.125rem body size) are unlayered and beat the content's Tailwind classes.
+
+```tsx
+const [portal, setPortal] = useState<HTMLElement | null>(null)
+<div className="nb">{/* … */}<div ref={setPortal} /></div>
+// add a `container` prop to the wrapper (dialog.tsx, popover.tsx, …) and pass it to <DialogPrimitive.Portal container={container}>
+<DialogContent container={portal}>…</DialogContent>
+```
+
 ### globals.css (Mode C)
 
 base.css defines `--border` (a full border shorthand) and `--radius`, which shadcn also uses with other meanings. **Delete shadcn's old `:root` and `.dark` blocks**, then:
